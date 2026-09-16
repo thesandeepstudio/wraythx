@@ -88,13 +88,23 @@ a {
   animation: hero-in-fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Liquid motion: unify all Tailwind transition easings onto the expo-out curve */
+.transition,
+.transition-all,
+.transition-colors,
+.transition-opacity,
+.transition-shadow,
+.transition-transform {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @supports (view-transition-name: root) {
   ::view-transition-old(root) {
-    animation: vt-out 0.35s ease both;
+    animation: vt-out 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   ::view-transition-new(root) {
-    animation: vt-in 0.35s ease both;
+    animation: vt-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   @keyframes vt-out {

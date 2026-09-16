@@ -28,8 +28,8 @@ const ScrollFade = ({
         opacity: 1,
         filter: "blur(0px)",
         y: 0,
-        duration: 0.9,
-        ease: "power2.out",
+        duration: 1,
+        ease: "expo.out",
         scrollTrigger: {
           trigger: el,
           start: "top 88%",

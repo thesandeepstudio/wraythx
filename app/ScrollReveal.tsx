@@ -84,24 +84,23 @@ const ScrollReveal = ({
     );
 
     const timeline = gsap.timeline({
-      defaults: { ease: "none" },
+      defaults: { ease: "expo.out" },
       scrollTrigger: {
         trigger: el,
         scroller,
         start: "top 85%",
-        end: "center center",
-        scrub: true,
+        toggleActions: "play none none reverse",
       },
     });
 
     timeline.fromTo(
       el,
       { transformOrigin: "0% 50%", rotate: baseRotation },
-      { rotate: 0, duration: 0.2 },
+      { rotate: 0, duration: 0.4 },
       0,
     );
 
-    const stagger = 0.15;
+    const stagger = 0.05;
 
     wordElements.forEach((word, index) => {
       timeline.fromTo(
@@ -115,7 +114,13 @@ const ScrollReveal = ({
           opacity: 1,
           filter: "blur(0px)",
           y: 0,
-          duration: 0.4,
+          duration: 0.5,
+          // Guarantee the final state even if the trigger is interrupted
+          onComplete: () => {
+            word.style.opacity = "1";
+            word.style.filter = "blur(0px)";
+            word.style.transform = "";
+          },
         },
         index * stagger,
       );

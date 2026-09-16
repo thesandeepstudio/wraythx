@@ -71,7 +71,7 @@ export default function WorkPage() {
                   I&apos;m a graphic and visual designer focused on turning bold ideas into thoughtful, expressive experiences. I shape identities, digital interfaces, and visual systems that feel clear, distinctive, and made to last.
                 </ScrollReveal>
               </div>
-              <div className="flex flex-col justify-end">
+              <div className="flex flex-col justify-start">
                 <ScrollFade>
                   <p className="text-sm font-medium uppercase tracking-[0.2em] text-zinc-600">
                     Contact

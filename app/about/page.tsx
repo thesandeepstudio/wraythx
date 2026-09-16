@@ -6,7 +6,6 @@ import SiteNav from "../components/SiteNav";
 import SiteFooter from "../components/SiteFooter";
 import ContactCTA from "../components/ContactCTA";
 import CTAButton from "../components/CTAButton";
-import CopyEmailButton from "../components/CopyEmailButton";
 import { SPARK, EMAIL, mailto as buildMailto } from "../../lib/site";
 
 export const metadata: Metadata = {
@@ -92,6 +91,27 @@ const selectedClients = [
     name: "Khicha Studio",
     detail: "Character designs · illustration · animation",
     link: BEHANCE_PROFILE,
+  },
+];
+
+const testimonials = [
+  {
+    quote:
+      "Wraythx turned a loose streetwear idea into a full identity — logo, tags, packaging and campaign assets. Clean handoff, fast revisions, and it actually sells.",
+    name: "A. Sharma",
+    role: "Founder · Plutus Paradox",
+  },
+  {
+    quote:
+      "Needed premium yet approachable branding for real estate — brochures, site, and social. Wraythx delivered a system that feels confident and consistent everywhere.",
+    name: "R. Thapa",
+    role: "Director · Lakes & Hill Realty",
+  },
+  {
+    quote:
+      "From motion promos to print-ready apparel graphics, Sandeep is reliable and quick. Our campaigns now ship on time without chasing files.",
+    name: "K. Gurung",
+    role: "Marketing Lead · Kopila",
   },
 ];
 
@@ -267,15 +287,55 @@ export default function AboutPage() {
         </section>
 
         <section
+          id="testimonials"
+          className="mx-auto max-w-[1280px] scroll-mt-24 px-6 py-20 md:py-28 lg:px-8"
+        >
+          <ScrollFade>
+            <p className="text-sm font-medium uppercase tracking-[0.2em] text-zinc-600">
+              Testimonials
+            </p>
+            <h2 className="mt-6 max-w-xl text-balance text-3xl font-semibold tracking-[-0.05em] text-zinc-900 md:text-4xl">
+              Trusted by brands that move fast
+            </h2>
+          </ScrollFade>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {testimonials.map((item) => (
+              <ScrollFade key={item.name} className="h-full">
+                <figure className="flex h-full flex-col justify-between border border-zinc-200 bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-zinc-300">
+                  <blockquote className="text-base leading-7 text-zinc-700">
+                    &ldquo;{item.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-8 border-t border-zinc-100 pt-6">
+                    <p className="text-sm font-semibold tracking-[-0.02em] text-zinc-900">
+                      {item.name}
+                    </p>
+                    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-zinc-600">
+                      {item.role}
+                    </p>
+                  </figcaption>
+                </figure>
+              </ScrollFade>
+            ))}
+          </div>
+        </section>
+
+        <section
           id="contact"
           className="mx-auto max-w-[1280px] scroll-mt-24 px-6 pb-24 lg:px-8"
         >
           <ContactCTA
-            title="Let's make something lasting."
+            title={
+              <>
+                Let&apos;s make
+                <br />
+                <span className="text-brand-700 font-display italic normal-case">
+                  something lasting.
+                </span>
+              </>
+            }
             actions={
               <>
                 <CTAButton href={buildMailto()}>{EMAIL}</CTAButton>
-                <CopyEmailButton />
               </>
             }
             note={

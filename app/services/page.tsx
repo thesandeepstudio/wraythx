@@ -6,7 +6,7 @@ import SiteNav from "../components/SiteNav";
 import SiteFooter from "../components/SiteFooter";
 import ContactCTA from "../components/ContactCTA";
 import CTAButton from "../components/CTAButton";
-import { SPARK, EMAIL, mailto as buildMailto } from "../../lib/site";
+import { SPARK, EMAIL } from "../../lib/site";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -53,48 +53,11 @@ const services = [
   },
 ];
 
-const process = [
-  {
-    step: "01",
-    title: "Discover",
-    text: "We map the problem, audience, and goals so the design has a clear direction.",
-  },
-  {
-    step: "02",
-    title: "Design",
-    text: "Concepts are explored, refined, and tested across the mediums that matter.",
-  },
-  {
-    step: "03",
-    title: "Deliver",
-    text: "Final assets are handed off clean and documented so they scale beyond day one.",
-  },
-];
-
 export default function ServicesPage() {
   return (
     <ClickSpark {...SPARK}>
       <main className="min-h-screen bg-white text-zinc-900">
         <SiteNav />
-        <nav
-          aria-label="Services sections"
-          className="sticky top-[57px] z-30 border-b border-zinc-200 bg-white/90 backdrop-blur"
-        >
-          <div className="mx-auto flex max-w-[1280px] gap-6 overflow-x-auto px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-zinc-600 lg:px-8">
-            <a href="#list" className="shrink-0 transition hover:text-zinc-900">
-              Services
-            </a>
-            <a href="#process" className="shrink-0 transition hover:text-zinc-900">
-              Process
-            </a>
-            <a href="#niche" className="shrink-0 transition hover:text-zinc-900">
-              Niche
-            </a>
-            <a href="#contact" className="shrink-0 transition hover:text-zinc-900">
-              Contact
-            </a>
-          </div>
-        </nav>
         <section className="relative overflow-hidden bg-white">
           <div className="relative mx-auto max-w-[1280px]">
             <div className="px-6 py-16 md:px-0 md:py-20">
@@ -145,104 +108,45 @@ export default function ServicesPage() {
                     <p className="text-xs uppercase tracking-[0.16em] text-brand-700">
                       {service.detail}
                     </p>
-                    <div className="mt-4 flex items-center justify-between gap-3">
-                      <span className="inline-flex items-center rounded-none border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium tracking-wide text-zinc-700">
-                        {service.price}
-                      </span>
-                      <a
-                        href={buildMailto(`Enquiry: ${service.title} — ${service.price}`)}
-                        aria-label={`Enquire about ${service.title}`}
-                        className="inline-flex items-center text-xs font-medium tracking-wide text-zinc-900 underline decoration-zinc-300 underline-offset-4 transition hover:decoration-zinc-900"
-                      >
-                        Enquire →
-                      </a>
-                    </div>
                   </div>
                 </div>
               </ScrollFade>
             ))}
           </div>
-
-          <div className="mt-24 scroll-mt-24" id="process">
-            <ScrollFade>
-              <p className="text-sm font-medium uppercase tracking-[0.2em] text-zinc-600">
-                Process
-              </p>
-            </ScrollFade>
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {process.map((item) => (
-                <ScrollFade key={item.step}>
-                  <div className="border-t border-zinc-200 pt-8">
-                    <p className="text-sm font-medium tabular-nums text-brand-700">
-                      {item.step}
-                    </p>
-                    <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-zinc-900">
-                      {item.title}
-                    </h3>
-                    <p className="mt-4 text-base leading-7 text-zinc-600">
-                      {item.text}
-                    </p>
-                  </div>
-                </ScrollFade>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-24 scroll-mt-24" id="niche">
-            <ScrollFade>
-              <p className="text-sm font-medium uppercase tracking-[0.2em] text-zinc-600">
-                Niche — apparel &amp; print
-              </p>
-              <h2 className="mt-6 max-w-xl text-balance text-3xl font-semibold tracking-[-0.05em] text-zinc-900 md:text-4xl">
-                Print that sells on fabric
-              </h2>
-              <p className="mt-4 max-w-lg text-base leading-7 text-zinc-600">
-                Tee artwork, label systems, and campaign visuals for clothing
-                brands — designed print-ready, proven in stores and feeds.
-              </p>
-            </ScrollFade>
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {[
-                {
-                  name: "Plutus Paradox",
-                  detail: "Full brand identity + tee prints",
-                  href: "https://www.behance.net/gallery/202694555/PLUTUS-PARADOX",
-                },
-                {
-                  name: "LamourFits",
-                  detail: "Illustrated tee artwork",
-                  href: "https://www.behance.net/gallery/241271361/Graphic-Tee-Designs",
-                },
-                {
-                  name: "HotBox",
-                  detail: "Psychedelic Buddha artwork",
-                  href: "https://www.behance.net/gallery/236697445/HotBox-Buddha-Design",
-                },
-              ].map((proof) => (
-                <ScrollFade key={proof.name} className="h-full">
-                  <a
-                    href={proof.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${proof.name} — view on Behance`}
-                    className="block h-full border border-zinc-200 bg-white px-5 py-4 transition duration-300 hover:-translate-y-0.5 hover:border-brand-600 hover:bg-brand-50/50"
-                  >
-                    <p className="text-sm font-semibold tracking-[-0.01em] text-zinc-900">
-                      {proof.name} ↗
-                    </p>
-                    <p className="mt-1 text-sm text-zinc-600">{proof.detail}</p>
-                  </a>
-                </ScrollFade>
-              ))}
-            </div>
-          </div>
         </section>
 
-        <section id="contact" className="mx-auto max-w-[1280px] scroll-mt-32 px-6 pb-24 lg:px-8">
+        <section id="contact" className="mx-auto max-w-[1280px] scroll-mt-24 px-6 pb-24 lg:px-8">
           <ContactCTA
-            title="Give your brand a standout look."
+            title={
+              <>
+                Let&apos;s make
+                <br />
+                <span className="text-brand-700 font-display italic normal-case">
+                  something lasting.
+                </span>
+              </>
+            }
             actions={
-              <CTAButton href={`mailto:${EMAIL}`}>{EMAIL}</CTAButton>
+              <CTAButton href={`mailto:${EMAIL}`} ariaLabel="Email wraythx">{EMAIL}</CTAButton>
+            }
+            note={
+              <>
+                <p className="text-sm text-zinc-600">
+                  Kathmandu, Nepal · NPT (UTC+5:45) · replies within 48h
+                </p>
+                <p className="mt-4 text-sm text-zinc-600">
+                  Prefer DMs?{" "}
+                  <a
+                    href="https://www.instagram.com/wraythx/"
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    className="font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-4 transition hover:decoration-brand-600 hover:text-brand-700"
+                  >
+                    Instagram @wraythx
+                  </a>{" "}
+                  — or copy the email above into your app.
+                </p>
+              </>
             }
           />
         </section>

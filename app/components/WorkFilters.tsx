@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { Project } from "@/lib/projects";
 
@@ -32,12 +32,12 @@ function WorkCardImage({ project }: { project: Project }) {
       <Image
         src={`${BASE_PATH}${project.image}`}
         alt={project.title}
-        width={800}
-        height={600}
+        width={project.imageWidth ?? 800}
+        height={project.imageHeight ?? 600}
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         onLoad={() => setLoaded(true)}
         onError={() => setFailed(true)}
-        className={`block aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105 ${
+        className={`block h-auto w-full transition duration-700 group-hover:scale-105 ${
           loaded ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -47,11 +47,31 @@ function WorkCardImage({ project }: { project: Project }) {
 
 export default function WorkFilters({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState("All");
+  const groupRef = useRef<HTMLDivElement | null>(null);
+  const buttonRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const [pill, setPill] = useState({ left: 0, width: 0, ready: false });
 
-  const countFor = (filter: string) =>
-    filter === "All"
-      ? projects.length
-      : projects.filter((p) => p.category === filter).length;
+  useEffect(() => {
+    const measure = () => {
+      const group = groupRef.current;
+      const button = buttonRefs.current.get(active);
+      if (!group || !button) return;
+      const groupRect = group.getBoundingClientRect();
+      const buttonRect = button.getBoundingClientRect();
+      setPill({
+        left: buttonRect.left - groupRect.left,
+        width: buttonRect.width,
+        ready: true,
+      });
+    };
+    measure();
+    const frame = requestAnimationFrame(measure);
+    window.addEventListener("resize", measure);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", measure);
+    };
+  }, [active]);
 
   const visible = (
     active === "All" ? projects : projects.filter((p) => p.category === active)
@@ -62,36 +82,40 @@ export default function WorkFilters({ projects }: { projects: Project[] }) {
   return (
     <>
       <div
+        ref={groupRef}
         role="group"
         aria-label="Filter projects by category"
-        className="mt-10 flex flex-wrap items-center gap-2 md:gap-8"
+        className="relative mt-10 flex flex-wrap items-center gap-2"
       >
+        <span
+          aria-hidden="true"
+          className="absolute bottom-0 top-0 bg-brand-600 transition-[left,width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{
+            left: pill.left,
+            width: pill.width,
+            opacity: pill.ready ? 1 : 0,
+          }}
+        />
         {filters.map((filter) => (
           <button
             key={filter}
+            ref={(node) => {
+              if (node) buttonRefs.current.set(filter, node);
+              else buttonRefs.current.delete(filter);
+            }}
             type="button"
             onClick={() => setActive(filter)}
             aria-pressed={active === filter}
-            className={`flex min-h-[44px] touch-manipulation items-center px-3 text-sm uppercase tracking-[0.16em] transition duration-300 ${
-              active === filter
-                ? "bg-zinc-900 text-white"
-                : "text-zinc-600 hover:text-zinc-900"
+            className={`relative z-10 flex min-h-[44px] touch-manipulation items-center px-3 text-sm uppercase tracking-[0.16em] transition-colors duration-300 ${
+              active === filter ? "text-white" : "text-zinc-600 hover:text-zinc-900"
             }`}
           >
             {filter}
-            <span className="ml-1 tabular-nums">({countFor(filter)})</span>
           </button>
         ))}
       </div>
 
-      <p
-        aria-live="polite"
-        className="mt-4 text-xs uppercase tracking-[0.2em] text-zinc-600"
-      >
-        Showing {visible.length} of {projects.length}
-      </p>
-
-      <div className="mt-0 columns-1 gap-6 sm:columns-2 lg:columns-3">
+      <div className="mt-12 columns-1 gap-6 sm:columns-2 lg:columns-3">
         {visible.map((project) => (
           <a
             key={project.title}
@@ -103,9 +127,6 @@ export default function WorkFilters({ projects }: { projects: Project[] }) {
             <div className="relative min-h-[120px] overflow-hidden bg-zinc-100 transition duration-500 group-hover:-translate-y-1">
               <WorkCardImage project={project} />
               <div className="absolute inset-0 bg-gradient-to-t from-zinc-900/50 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
-              <span className="absolute left-4 top-4 rounded-none bg-white/90 px-3 py-1 text-xs font-medium text-zinc-900">
-                {project.badge || project.category}
-              </span>
               <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-zinc-900/85 via-zinc-900/30 to-transparent px-6 pb-8 pt-6 opacity-0 transition duration-500 group-hover:opacity-100">
                 <p className="text-xs uppercase tracking-[0.16em] text-brand-300">
                   {project.category}

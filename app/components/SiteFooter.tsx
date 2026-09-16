@@ -4,7 +4,7 @@ export default function SiteFooter() {
   // contact: wraythxx@gmail.com — double-X is intentional (verified 2026-09-14), not a typo
   return (
     <footer className="border-t border-zinc-200 bg-white">
-      <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-6 py-14 lg:px-8 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-6 py-14 lg:px-8 md:flex-row md:items-start md:justify-between">
         <div>
           <p className="text-lg font-semibold tracking-[-0.04em] text-zinc-900">
             wraythx
@@ -16,26 +16,6 @@ export default function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-3 text-sm md:items-end">
-          <nav aria-label="Footer" className="flex gap-6 text-zinc-600">
-            <a
-              href="/about"
-              className="transition duration-300 hover:text-brand-700"
-            >
-              About
-            </a>
-            <a
-              href="/work"
-              className="transition duration-300 hover:text-brand-700"
-            >
-              Work
-            </a>
-            <a
-              href="/services"
-              className="transition duration-300 hover:text-brand-700"
-            >
-              Services
-            </a>
-          </nav>
           <a
             href={`mailto:${EMAIL}`}
             aria-label="Email wraythx"
@@ -65,9 +45,6 @@ export default function SiteFooter() {
           </div>
           <p className="mt-2 text-xs text-zinc-600">
             © {new Date().getFullYear()} wraythx
-          </p>
-          <p className="mt-1 text-xs text-zinc-600">
-            Built with Next.js · Tailwind CSS · GSAP
           </p>
         </div>
       </div>

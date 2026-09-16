@@ -14,15 +14,8 @@ const navLinks = [
 export default function SiteNav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
   useEffect(() => {
     if (!menuOpen) return;
     const original = document.body.style.overflow;
@@ -69,7 +62,7 @@ export default function SiteNav() {
 
   return (
     <>
-    <header className={`sticky top-0 z-50 mx-auto flex w-full max-w-[1280px] items-center justify-between border-b border-zinc-200 bg-white/90 px-6 pb-3 pt-3 backdrop-blur transition-shadow duration-300 lg:px-8 [@media(prefers-reduced-transparency:reduce)]:bg-white [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none ${scrolled ? "shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)]" : ""}`}>
+    <header className="sticky top-0 z-50 mx-auto flex w-full max-w-[1280px] items-center justify-between border-b border-zinc-200 bg-white/90 px-6 pb-3 pt-3 backdrop-blur lg:px-8 [@media(prefers-reduced-transparency:reduce)]:bg-white [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none">
 
       <Link
         href="/"
@@ -101,9 +94,9 @@ export default function SiteNav() {
       <div className="hidden md:block">
         <a
           href={`mailto:${EMAIL}`}
-          className="inline-flex min-h-[44px] items-center rounded-none bg-zinc-900 px-5 text-sm font-medium text-white transition duration-300 hover:-translate-y-0.5 hover:bg-brand-700"
+          className="text-sm font-medium text-zinc-900 transition duration-300 hover:-translate-y-0.5 hover:text-brand-700"
         >
-          Hire me →
+          {EMAIL}
         </a>
       </div>
 
@@ -188,7 +181,7 @@ export default function SiteNav() {
         href={`mailto:${EMAIL}`}
         className="flex min-h-[44px] items-center justify-center rounded-none bg-zinc-900 text-sm font-medium text-white transition hover:bg-brand-700"
       >
-        Hire me →
+        {EMAIL}
       </a>
     </div>
     </>
