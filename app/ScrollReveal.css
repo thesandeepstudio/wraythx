@@ -6,6 +6,7 @@
   margin: 0;
   color: inherit;
   overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 
 .word {
@@ -16,4 +17,5 @@
 .word--hl {
   font-style: italic;
   font-family: var(--font-display-serif), Georgia, serif;
+  color: var(--brand);
 }

@@ -176,14 +176,6 @@ export default function SiteNav() {
         </nav>
       </div>
     </header>
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
-      <a
-        href={`mailto:${EMAIL}`}
-        className="flex min-h-[44px] items-center justify-center rounded-none bg-zinc-900 text-sm font-medium text-white transition hover:bg-brand-700"
-      >
-        {EMAIL}
-      </a>
-    </div>
     </>
   );
 }
