@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "npm run gen:sw",
     "build": "next build",
     "start": "next start",
     "lint": "eslint --max-warnings=0",
     "typecheck": "tsc --noEmit",
+    "gen:sw": "node scripts/gen-service-worker.mjs",
     "audit:images": "node scripts/audit-images.mjs"
   },
   "dependencies": {
