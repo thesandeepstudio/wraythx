@@ -880,6 +880,36 @@ const allProjects: Project[] = [
       page("illustrations/13.webp", 1080, 1350, "Illustration: Night bus"),
     ],
   },
+  {
+    title: "Sports Posts | Social Media Design",
+    category: "Graphic",
+    year: "2026",
+    tools: "Photoshop",
+    summary:
+      "Match day, score and quote posts for football, basketball and cricket.",
+    image: "/assets/projects/sports-posts/cover.webp",
+    imageWidth: 1920,
+    imageHeight: 1080,
+    badge: "",
+    story: [
+      ["The project", "A personal set of sports posts. Each one has its own color and its own layout, built around one player. Not made for the players, teams or events."],
+      ["Photo credits", "Photos from Wikimedia Commons, edited. Bryan Berlin (Messi, Mbappé, Bellingham, Modrić, Kane), Eric.Jason.Cross (Messi stadium), YantsImages (Ronaldo) and Granada (Neymar): CC BY-SA 4.0, and these posts are shared under the same license. Biso (Yamal): CC BY 4.0. Erik Drost (Curry, LeBron) and Dun.can (Kohli): CC BY 2.0."],
+    ],
+    posts: true,
+    gallery: [
+      page("sports-posts/01.webp", 1080, 1350, "Sports post: Lionel Messi, one game, one dream"),
+      page("sports-posts/02.webp", 1080, 1350, "Sports post: Neymar, match day, Austria v Brazil"),
+      page("sports-posts/03.webp", 1080, 1350, "Sports post: Kylian Mbappé, France 3, Sweden 0"),
+      page("sports-posts/04.webp", 1080, 1350, "Sports post: Jude Bellingham, “The pressure is no problem.”"),
+      page("sports-posts/05.webp", 1080, 1350, "Sports post: Cristiano Ronaldo, full time, Armenia 0, Portugal 5"),
+      page("sports-posts/06.webp", 1080, 1350, "Sports post: Lamine Yamal, game on, Bulgaria v Spain"),
+      page("sports-posts/07.webp", 1080, 1350, "Sports post: Luka Modrić, “The best things never come easy.”"),
+      page("sports-posts/08.webp", 1080, 1350, "Sports post: Harry Kane, England v Ghana"),
+      page("sports-posts/09.webp", 1080, 1350, "Sports post: Stephen Curry, one game, one dream"),
+      page("sports-posts/10.webp", 1080, 1350, "Sports post: LeBron James, long live the king"),
+      page("sports-posts/11.webp", 1080, 1350, "Sports post: Virat Kohli, his day, his hundred"),
+    ],
+  },
 ];
 
 export const projects = allProjects.filter((project) => !project.hidden);
