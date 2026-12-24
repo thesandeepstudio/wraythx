@@ -5,6 +5,7 @@ import ClickSpark from "@/app/ClickSpark";
 import SiteNav from "@/app/components/SiteNav";
 import { ContactPoster } from "@/app/components/PosterWall";
 import { Cover, NextProject, Reveal } from "@/app/components/WorkGrid";
+import ScrollFade from "@/app/components/ScrollFade";
 import ScrollReveal from "@/app/ScrollReveal";
 import poster from "@/app/components/PosterWall.module.css";
 import page from "@/app/about/About.module.css";
@@ -116,7 +117,19 @@ export default async function ProjectPage({
             >
               {project.summary}
             </ScrollReveal>
-            {project.gallery ? null : (
+            {project.story ? (
+              <ScrollFade>
+                <dl className={styles.story}>
+                  {project.story.map(([heading, text]) => (
+                    <div key={heading}>
+                      <dt>{heading}</dt>
+                      <dd>{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </ScrollFade>
+            ) : null}
+            {project.gallery || !project.link ? null : (
               <a
                 href={project.link}
                 target="_blank"

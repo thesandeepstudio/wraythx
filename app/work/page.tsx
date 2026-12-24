@@ -24,8 +24,8 @@ export default function WorkPage() {
           <h1>Selected Work</h1>
           <p>2022 — Present</p>
           <p className={`${page.note} ${styles.lead}`}>
-            Branding, motion graphics, video editing and graphic design — 18
-            projects from 2022 to present.
+            Branding, motion graphics, video editing and graphic design —{" "}
+            {projects.length} projects from 2022 to present.
           </p>
         </section>
 

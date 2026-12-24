@@ -45,6 +45,22 @@ section.body {
   align-self: start;
 }
 
+.story {
+  display: grid;
+  gap: 24px;
+  max-width: 38em;
+  margin-top: 28px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+
+.story dt {
+  font-weight: 600;
+  color: #047857;
+}
+
 .behance {
   display: inline-block;
   margin-top: 40px;
