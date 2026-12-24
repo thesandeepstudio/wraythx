@@ -7,9 +7,9 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <main className="grid min-h-screen place-items-center bg-white px-6 text-center text-zinc-900">
+    <main id="main-content" tabIndex={-1} className="outline-none grid min-h-screen place-items-center bg-white px-6 text-center text-zinc-900">
       <div>
-        <p className="text-sm font-medium uppercase tracking-[0.2em] text-brand-700">
+        <p className="text-sm font-medium uppercase text-brand-700">
           Something broke
         </p>
         <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] md:text-5xl">

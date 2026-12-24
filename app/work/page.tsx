@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import ClickSpark from "../ClickSpark";
-import ScrollReveal from "../ScrollReveal";
-import ScrollFade from "../components/ScrollFade";
 import SiteNav from "../components/SiteNav";
-import SiteFooter from "../components/SiteFooter";
 import WorkFilters from "../components/WorkFilters";
-import CTAButton from "../components/CTAButton";
+import { ContactPoster } from "../components/PosterWall";
+import styles from "../components/WorkGrid.module.css";
+import page from "../about/About.module.css";
 import { projects } from "@/lib/projects";
-import { SPARK, EMAIL } from "../../lib/site";
+import { SPARK } from "../../lib/site";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -18,82 +17,27 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <ClickSpark {...SPARK}>
-      <main className="min-h-screen bg-white text-zinc-900">
+      <div className="min-h-screen bg-white text-zinc-900">
         <SiteNav />
-        <section className="relative overflow-hidden bg-white">
-          <div className="relative mx-auto max-w-[1280px]">
-            <div className="px-6 py-16 md:px-0 md:py-20">
-              <ScrollFade className="flex items-baseline justify-between text-xs uppercase tracking-[0.2em] text-zinc-600">
-                <span>Portfolio</span>
-                <span>2022 — Present</span>
-              </ScrollFade>
-              <h1 className="mt-8 text-4xl font-semibold tracking-[-0.04em] text-zinc-900 md:text-5xl">
-                Selected Work
-              </h1>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-600">
-                Branding, motion graphics, video editing and graphic design — 18
-                projects from 2022 to present.
-              </p>
-            </div>
-          </div>
+        <main id="main-content" tabIndex={-1} className="outline-none">
+        <section className={`${page.section} ${page.top} ${styles.intro}`}>
+          <h1>Selected Work</h1>
+          <p>2022 — Present</p>
+          <p className={`${page.note} ${styles.lead}`}>
+            Branding, motion graphics, video editing and graphic design — 18
+            projects from 2022 to present.
+          </p>
         </section>
 
-        <section className="mx-auto max-w-[1280px] px-6 pb-24 lg:px-8">
-          <ScrollFade>
-            <WorkFilters projects={projects} />
-          </ScrollFade>
+        <section className={`${styles.work} ${styles.list}`}>
+          <h2 className="sr-only">Projects</h2>
+          <WorkFilters projects={projects} />
         </section>
 
-        <section
-          id="about"
-          className="scroll-mt-24 border-t border-zinc-200 bg-white"
-        >
-          <div className="mx-auto max-w-[1280px] px-6 py-20 md:py-28 lg:px-8">
-            <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
-              <div>
-                <ScrollFade>
-                  <p className="text-sm font-medium uppercase tracking-[0.2em] text-zinc-600">
-                    About
-                  </p>
-                </ScrollFade>
-                <ScrollReveal
-                  baseRotation={0}
-                  enableBlur
-                  blurStrength={6}
-                  textClassName="mt-8 text-xl font-medium uppercase leading-[1.35] tracking-[-0.03em] text-zinc-900 md:text-2xl"
-                  highlightedWords={[
-                    "bold",
-                    "expressive",
-                    "distinctive",
-                    "last",
-                  ]}
-                >
-                  I&apos;m a graphic and visual designer focused on turning bold ideas into thoughtful, expressive experiences. I shape identities, digital interfaces, and visual systems that feel clear, distinctive, and made to last.
-                </ScrollReveal>
-              </div>
-              <div className="flex flex-col justify-start">
-                <ScrollFade>
-                  <p className="text-sm font-medium uppercase tracking-[0.2em] text-zinc-600">
-                    Contact
-                  </p>
-                  <p className="mt-6 text-2xl font-medium tracking-[-0.03em] text-zinc-900 md:text-3xl">
-                    Let&apos;s make something{" "}
-                    <span className="text-brand-700 font-display italic">lasting</span>.
-                  </p>
-                  <CTAButton
-                    href={`mailto:${EMAIL}`}
-                    className="mt-6"
-                  >
-                    {EMAIL}
-                  </CTAButton>
-                </ScrollFade>
-              </div>
-            </div>
-          </div>
-        </section>
+        <ContactPoster />
 
-        <SiteFooter />
-      </main>
+        </main>
+      </div>
     </ClickSpark>
   );
 }

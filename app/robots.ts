@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
-import { BASE_PATH, SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-const basePath = BASE_PATH;
 const siteUrl = SITE_URL;
 
 export default function robots(): MetadataRoute.Robots {
@@ -13,6 +12,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/_next/",
     },
-    sitemap: `${siteUrl}${basePath}/sitemap.xml`,
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

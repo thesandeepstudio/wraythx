@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 type ViewTransitionDocument = Document & {
-  startViewTransition?: (update: () => void) => unknown;
+  startViewTransition?: (update: () => Promise<void>) => unknown;
 };
 
 import { BASE_PATH } from "@/lib/site";
@@ -63,7 +63,14 @@ export default function PageTransitions() {
       const destination = stripBasePath(
         `${url.pathname}${url.search}${url.hash}`,
       );
-      startViewTransition(() => router.push(destination));
+      startViewTransition(async () => {
+        router.push(destination);
+        // Hold the old page until the new one is in, 1.5s at most.
+        for (let i = 0; i < 60; i++) {
+          if (window.location.pathname === url.pathname) break;
+          await new Promise((resolve) => setTimeout(resolve, 25));
+        }
+      });
     };
 
     document.addEventListener("click", onClickCapture, true);

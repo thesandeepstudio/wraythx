@@ -1,7 +1,7 @@
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://thesandeepstudio.github.io";
+// The one main address, also for the GitHub Pages copy (which has a base path).
+export const SITE_URL = "https://wraythx.vercel.app";
 
 export const EMAIL = "wraythxx@gmail.com";
 

@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import ClickSpark from "@/app/ClickSpark";
 import SiteNav from "@/app/components/SiteNav";
-import SiteFooter from "@/app/components/SiteFooter";
-import CTAButton from "@/app/components/CTAButton";
-import { ArrowLeft, ArrowRight } from "@/app/components/Arrows";
+import { ContactPoster } from "@/app/components/PosterWall";
+import { Cover, NextProject, Reveal } from "@/app/components/WorkGrid";
+import ScrollReveal from "@/app/ScrollReveal";
+import poster from "@/app/components/PosterWall.module.css";
+import page from "@/app/about/About.module.css";
+import { ArrowLeft } from "@/app/components/Arrows";
 import {
   projects,
   getProjectBySlug,
   slugify,
   projectHref,
 } from "@/lib/projects";
-import { BASE_PATH, SITE_URL, SPARK } from "@/lib/site";
+import { SITE_URL, SPARK } from "@/lib/site";
+import styles from "./Project.module.css";
 
 const siteUrl = SITE_URL;
 
@@ -38,12 +41,12 @@ export async function generateMetadata({
     openGraph: {
       title: project.title,
       description: project.summary,
-      url: `${siteUrl}${BASE_PATH}${projectHref(project.title)}`,
+      url: `${siteUrl}${projectHref(project.title)}`,
       type: "website",
       images: project.image
         ? [
             {
-              url: `${siteUrl}${BASE_PATH}${project.image}`,
+              url: `${siteUrl}${project.image}`,
               alt: project.title,
             },
           ]
@@ -64,124 +67,95 @@ export default async function ProjectPage({
   const index = projects.findIndex(
     (p) => slugify(p.title) === slugify(project.title),
   );
-  const prev =
-    projects[(index - 1 + projects.length) % projects.length] ?? projects[0];
   const next = projects[(index + 1) % projects.length] ?? projects[0];
-  if (!prev || !next) notFound();
+  if (!next) notFound();
+  const [name, job] = project.title.split(" | ");
+  const tall = (project.imageHeight ?? 0) >= (project.imageWidth ?? 1);
 
   return (
     <ClickSpark {...SPARK}>
-      <main className="min-h-screen bg-white text-zinc-900">
+      <div className="min-h-screen bg-white text-zinc-900">
         <SiteNav />
-
-        <section className="mx-auto max-w-[1280px] px-6 lg:px-8">
-          <div className="flex flex-col gap-6 border-b border-zinc-200 pb-10 md:flex-row md:items-end md:justify-between">
+        <main id="main-content" tabIndex={-1} className="outline-none">
+        <section className={`${page.section} ${page.top} ${styles.head}`}>
+          <Link href="/work" className={styles.back}>
+            <ArrowLeft /> Back to work
+          </Link>
+          <h1>{name}</h1>
+          <p>{job ?? project.category}</p>
+          <dl className={`${page.facts} ${page.note} ${styles.facts}`}>
             <div>
-              <p className="text-sm font-medium uppercase tracking-[0.2em] text-brand-700">
-                {project.category} · {project.year}
-              </p>
-              <h1 className="mt-4 max-w-3xl text-3xl font-semibold uppercase leading-[1.05] tracking-[-0.04em] text-zinc-900 md:text-5xl">
-                {project.title}
-              </h1>
+              <dt>Category</dt>
+              <dd>{project.category}</dd>
             </div>
-            <Link
-              href="/work"
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-zinc-900 transition duration-300 hover:-translate-y-0.5 hover:text-brand-700"
-            >
-              <ArrowLeft /> Back to work
-            </Link>
-          </div>
+            <div>
+              <dt>Year</dt>
+              <dd>{project.year}</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>{project.tools}</dd>
+            </div>
+          </dl>
         </section>
 
-        <section className="mx-auto max-w-[1280px] px-6 py-12 lg:px-8">
-          <div className="relative overflow-hidden">
-            {project.image ? (
-              <Image
-                src={`${BASE_PATH}${project.image}`}
-                alt={project.title}
-                width={1200}
-                height={800}
-                sizes="100vw"
-                className="block w-full object-cover"
-              />
-            ) : null}
-          </div>
-
-          <div className="mt-12 grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
-            <div>
-              <p className="text-sm font-medium uppercase tracking-[0.2em] text-zinc-600">
-                Overview
-              </p>
-              <p className="mt-6 text-xl font-medium leading-[1.4] tracking-[-0.03em] text-zinc-900 md:text-2xl">
-                {project.summary}
-              </p>
-              <CTAButton
+        <section
+          className={`${page.section} ${styles.body} ${tall ? styles.tall : ""}`}
+        >
+          <Cover
+            project={project}
+            sizes={tall ? "(max-width: 767px) 100vw, 50vw" : "100vw"}
+            alt={project.title}
+            eager
+          />
+          <div className={styles.words}>
+            <ScrollReveal
+              baseRotation={0}
+              blurStrength={6}
+              textClassName={poster.bio}
+            >
+              {project.summary}
+            </ScrollReveal>
+            {project.gallery ? null : (
+              <a
                 href={project.link}
-                external
-                className="mt-10 uppercase tracking-[0.14em]"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.behance}
               >
-                View on Behance ↗
-              </CTAButton>
-            </div>
-
-            <div className="grid h-fit grid-cols-1 gap-6 border-t border-zinc-200 pt-8 sm:grid-cols-3 lg:grid-cols-1">
-              <div>
-                <p className="text-xs font-medium uppercase tracking-[0.2em] text-zinc-600">
-                  Category
-                </p>
-                <p className="mt-2 text-base font-medium text-zinc-900">
-                  {project.category}
-                </p>
-              </div>
-              <div>
-                <p className="text-xs font-medium uppercase tracking-[0.2em] text-zinc-600">
-                  Year
-                </p>
-                <p className="mt-2 text-base font-medium tabular-nums text-zinc-900">
-                  {project.year}
-                </p>
-              </div>
-              <div>
-                <p className="text-xs font-medium uppercase tracking-[0.2em] text-zinc-600">
-                  Tools
-                </p>
-                <p className="mt-2 text-base font-medium text-zinc-900">
-                  {project.tools}
-                </p>
-              </div>
-            </div>
+                Full project on Behance ↗
+              </a>
+            )}
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1280px] px-6 pb-24 lg:px-8">
-          <div className="flex flex-col gap-6 border-t border-zinc-200 pt-10 md:flex-row md:items-center md:justify-between">
-            <Link
-              href={projectHref(prev.title)}
-              className="group max-w-full md:max-w-[60%]"
-            >
-              <p className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-zinc-600">
-                <ArrowLeft /> Previous
-              </p>
-              <p className="mt-2 text-lg font-semibold tracking-[-0.02em] text-zinc-900 transition duration-300 group-hover:text-brand-700 md:text-xl">
-                {prev.title}
-              </p>
-            </Link>
-            <Link
-              href={projectHref(next.title)}
-              className="group max-w-full md:max-w-[60%] text-right"
-            >
-              <p className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-zinc-600">
-                Next <ArrowRight />
-              </p>
-              <p className="mt-2 text-lg font-semibold tracking-[-0.02em] text-zinc-900 transition duration-300 group-hover:text-brand-700 md:text-xl">
-                {next.title}
-              </p>
-            </Link>
+        {project.gallery ? (
+          <section className={`${page.section} ${styles.gallery}`}>
+            {project.gallery.map((picture) => (
+              <div
+                key={picture.src}
+                className={picture.wide ? styles.wide : undefined}
+              >
+                <Reveal
+                  picture={picture}
+                  sizes={
+                    picture.wide ? "100vw" : "(max-width: 767px) 100vw, 50vw"
+                  }
+                />
+              </div>
+            ))}
+          </section>
+        ) : null}
+
+        <section className={page.section}>
+          <div className={page.line}>
+            <NextProject project={next} />
           </div>
         </section>
 
-        <SiteFooter />
-      </main>
+        <ContactPoster />
+        </main>
+      </div>
     </ClickSpark>
   );
 }

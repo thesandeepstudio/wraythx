@@ -12,7 +12,7 @@ npm run build    # static export → out/
 
 ## Deploy
 
-Static export (`output: "export"`) → GitHub Pages at `/wraythx` via `.github/workflows/deploy.yml`. `NEXT_PUBLIC_BASE_PATH` + `NEXT_PUBLIC_SITE_URL` set in CI.
+Static export (`output: "export"`) → GitHub Pages at `/wraythx` via `.github/workflows/deploy.yml`. `NEXT_PUBLIC_BASE_PATH` is set in CI. The main address (canonical, sitemap, previews) is `SITE_URL` in `lib/site.ts`.
 
 ## Content
 

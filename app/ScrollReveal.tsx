@@ -83,11 +83,7 @@ const ScrollReveal = ({
       el.querySelectorAll(".word"),
     );
 
-    // On small screens animating blur across dozens of words janks and
-    // can leave words stuck dim if frames drop — fade/slide only there.
     const isSmallScreen = window.matchMedia("(max-width: 640px)").matches;
-    const blurForWord = (base: string) =>
-      enableBlur && !isSmallScreen ? base : "blur(0px)";
 
     const timeline = gsap.timeline({
       defaults: { ease: "expo.out" },
@@ -116,9 +112,7 @@ const ScrollReveal = ({
         word,
         {
           opacity: baseOpacity,
-          filter: blurForWord(
-            enableBlur ? `blur(${blurStrength}px)` : "blur(0px)",
-          ),
+          filter: enableBlur ? `blur(${blurStrength}px)` : "blur(0px)",
           y: 10,
         },
         {
@@ -137,14 +131,7 @@ const ScrollReveal = ({
       );
     });
 
-    // Content above (e.g. the WorkFilters grid) can change height when
-    // filters change or images decode — refresh trigger positions so the
-    // highlight never gets stuck dim, especially on tall mobile layouts.
-    const refreshOnLayout = () => ScrollTrigger.refresh();
-    window.addEventListener("wraithx:layout", refreshOnLayout);
-
     return () => {
-      window.removeEventListener("wraithx:layout", refreshOnLayout);
       timeline.scrollTrigger?.kill();
       timeline.kill();
     };

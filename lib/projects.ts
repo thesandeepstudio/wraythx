@@ -1,3 +1,22 @@
+export type Picture = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** Full width instead of half on larger screens */
+  wide?: boolean;
+};
+
+function page(
+  file: string,
+  width: number,
+  height: number,
+  alt: string,
+  wide = false,
+): Picture {
+  return { src: `/assets/projects/${file}`, width, height, alt, wide };
+}
+
 export type Project = {
   title: string;
   category: string;
@@ -9,6 +28,7 @@ export type Project = {
   imageHeight?: number;
   link: string;
   badge: string;
+  gallery?: Picture[];
 };
 
 export const projects: Project[] = [
@@ -19,7 +39,7 @@ export const projects: Project[] = [
     tools: "After Effects · Premiere Pro",
     summary:
       "Motion language and brand film for a lifestyle real-estate brand.",
-    image: "/assets/project-thumbnails/lakes-hill-realty-v2.jpg",
+    image: "/assets/project-thumbnails/lakes-hill-realty-web.webp",
     imageWidth: 1920,
     imageHeight: 1080,
     link: "https://www.behance.net/gallery/251462951/Motion-Design-for-Lakes-Hill-Realty",
@@ -28,7 +48,7 @@ export const projects: Project[] = [
   {
     title: "PIPE420 | Brand Guidelines",
     category: "Branding",
-    year: "2025",
+    year: "2026",
     tools: "Illustrator · Photoshop",
     summary: "Logo system and full brand guidelines for PIPE420 — the Pipe King vape store.",
     image: "/assets/project-thumbnails/pipe420.png",
@@ -36,6 +56,44 @@ export const projects: Project[] = [
     imageHeight: 836,
     link: "https://www.behance.net/gallery/246128103/PIPE420-Brand-Guidelines",
     badge: "",
+    gallery: [
+      page("pipe420/02.webp", 1400, 788, "PIPE420 guidelines: Introduction to the PIPE420 brand"),
+      page("pipe420/03.webp", 1400, 788, "PIPE420 guidelines: Contents page"),
+      page("pipe420/04.webp", 1400, 788, "PIPE420 guidelines: Chapter 1: Introduction", true),
+      page("pipe420/05.webp", 1400, 788, "PIPE420 guidelines: About PIPE420"),
+      page("pipe420/06.webp", 1400, 788, "PIPE420 guidelines: Mission"),
+      page("pipe420/07.webp", 1400, 788, "PIPE420 guidelines: Vision"),
+      page("pipe420/08.webp", 1400, 788, "PIPE420 guidelines: Promise"),
+      page("pipe420/09.webp", 1400, 788, "PIPE420 guidelines: Chapter 2: Our Logo", true),
+      page("pipe420/10.webp", 1400, 788, "PIPE420 guidelines: Logo in color and in white on dark green"),
+      page("pipe420/11.webp", 1400, 788, "PIPE420 guidelines: Logo on black and on white"),
+      page("pipe420/12.webp", 1400, 788, "PIPE420 guidelines: Icon on lime and on dark green"),
+      page("pipe420/13.webp", 1400, 788, "PIPE420 guidelines: Wordmark on lime, dark green, black and cream"),
+      page("pipe420/14.webp", 1400, 788, "PIPE420 guidelines: Clear space around the logo"),
+      page("pipe420/15.webp", 1400, 788, "PIPE420 guidelines: Smallest logo sizes for print and screen"),
+      page("pipe420/16.webp", 1400, 788, "PIPE420 guidelines: Where to place the logo"),
+      page("pipe420/17.webp", 1400, 788, "PIPE420 guidelines: Logo next to partner logos"),
+      page("pipe420/18.webp", 1400, 788, "PIPE420 guidelines: Logo mistakes to avoid, 1 to 8"),
+      page("pipe420/19.webp", 1400, 788, "PIPE420 guidelines: Logo mistakes to avoid, 9 to 16"),
+      page("pipe420/20.webp", 1400, 788, "PIPE420 guidelines: Chapter 3: Color Usage", true),
+      page("pipe420/21.webp", 1400, 788, "PIPE420 guidelines: Main colors: Lime Moss and Evergreen Teal"),
+      page("pipe420/22.webp", 1400, 788, "PIPE420 guidelines: Second colors: Soft Cream, Soft White and Charcoal Black"),
+      page("pipe420/23.webp", 1400, 788, "PIPE420 guidelines: Chapter 4: Typography", true),
+      page("pipe420/24.webp", 1400, 788, "PIPE420 guidelines: Outfit typeface in six weights"),
+      page("pipe420/25.webp", 1400, 788, "PIPE420 guidelines: Text sizes from main heading to body"),
+      page("pipe420/26.webp", 1400, 788, "PIPE420 guidelines: Chapter 5: Photography", true),
+      page("pipe420/27.webp", 1400, 788, "PIPE420 guidelines: Four product photos in the brand style", true),
+      page("pipe420/28.webp", 1400, 788, "PIPE420 guidelines: Chapter 6: Patterns", true),
+      page("pipe420/29.webp", 1400, 788, "PIPE420 guidelines: Two patterns made from the icon", true),
+      page("pipe420/30.webp", 1400, 788, "PIPE420 guidelines: Chapter 7: Tone of Voice", true),
+      page("pipe420/31.webp", 1400, 788, "PIPE420 guidelines: How the brand speaks", true),
+      page("pipe420/32.webp", 1400, 788, "PIPE420 guidelines: Chapter 8: Stationery", true),
+      page("pipe420/33.webp", 1400, 788, "PIPE420 guidelines: Shipping boxes with branded tape and patterned paper"),
+      page("pipe420/34.webp", 1400, 788, "PIPE420 guidelines: Envelopes and stacked delivery boxes"),
+      page("pipe420/35.webp", 1400, 788, "PIPE420 guidelines: Chapter 9: Social Identity", true),
+      page("pipe420/36.webp", 1400, 788, "PIPE420 guidelines: Two Instagram posts"),
+      page("pipe420/37.webp", 1400, 788, "PIPE420 guidelines: Social media story, website tab and phone app icon"),
+    ],
   },
   {
     title: "LamourFits | Tee Designs",
@@ -54,7 +112,7 @@ export const projects: Project[] = [
     category: "Motion",
     year: "2025",
     tools: "Premiere Pro · After Effects",
-    summary: "Beat-synced edits for NCS releases — cuts, transitions, and kinetic type timed to the drop.",
+    summary: "Motion video series for Nepal Cosmetic Surgery (NCS), a cosmetic surgery clinic.",
     image: "/assets/project-thumbnails/ncs.webp",
     imageWidth: 1920,
     imageHeight: 1080,
@@ -67,9 +125,9 @@ export const projects: Project[] = [
     year: "2025",
     tools: "Photoshop · Illustrator",
     summary: "Psychedelic Buddha artwork for HotBox.",
-    image: "/assets/project-thumbnails/hotbox.jpg",
-    imageWidth: 2094,
-    imageHeight: 1660,
+    image: "/assets/project-thumbnails/hotbox-web.webp",
+    imageWidth: 1920,
+    imageHeight: 1522,
     link: "https://www.behance.net/gallery/236697445/HotBox-Buddha-Design",
     badge: "",
   },
@@ -229,12 +287,6 @@ export const projects: Project[] = [
     link: "https://www.behance.net/gallery/240885695/Jawaaf-Consulting-Academy-Social-Media-Design",
     badge: "",
   },
-];
-
-export const featuredProjectTitles = [
-  "Motion Design for Lakes & Hill Realty",
-  "NCS Edits | Motion Video Series",
-  "Plutus Paradox | Clothing Brand",
 ];
 
 export function slugify(title: string): string {

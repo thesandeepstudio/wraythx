@@ -11,6 +11,10 @@ const navLinks = [
   { href: "/services", label: "Services" },
 ];
 
+// Same hover for every header link: a flat block in the poster green, no movement.
+const hoverBlock =
+  "px-3 py-2 transition-colors duration-150 hover:bg-[#17c37b] hover:text-[#04231a]";
+
 export default function SiteNav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -62,17 +66,17 @@ export default function SiteNav() {
 
   return (
     <>
-    <header className="sticky top-0 z-50 mx-auto flex w-full max-w-[1280px] items-center justify-between border-b border-zinc-200 bg-white/90 px-6 pb-3 pt-3 backdrop-blur lg:px-8 [@media(prefers-reduced-transparency:reduce)]:bg-white [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none">
+    <header className="sticky top-0 z-50 flex w-full items-center justify-between border-b border-zinc-200 bg-white/90 px-6 py-3 backdrop-blur md:py-2 lg:px-[max(2rem,calc(50%-608px))] [@media(prefers-reduced-transparency:reduce)]:bg-white [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none">
 
       <Link
         href="/"
-        className="text-lg font-semibold tracking-[-0.04em] text-zinc-900 transition-transform duration-300 hover:-translate-y-0.5"
+        className={`-mx-3 text-lg font-semibold leading-5 tracking-[-0.04em] text-zinc-900 ${hoverBlock}`}
       >
         wraythx
       </Link>
 
       <nav
-        className="hidden items-center gap-6 text-sm text-zinc-700 md:flex md:gap-8"
+        className="hidden items-center gap-2 text-sm font-medium text-zinc-700 md:flex"
         aria-label="Main navigation"
       >
         {navLinks.map((link) => (
@@ -80,9 +84,9 @@ export default function SiteNav() {
             key={link.href}
             href={link.href}
             aria-current={isActive(link.href) ? "page" : undefined}
-            className={`transition duration-300 hover:-translate-y-0.5 hover:text-zinc-900 ${
+            className={`${hoverBlock} ${
               isActive(link.href)
-                ? "text-brand-700 underline decoration-brand-700 decoration-2 underline-offset-8"
+                ? "text-brand-700 underline decoration-brand-700 decoration-2 underline-offset-8 hover:no-underline"
                 : ""
             }`}
           >
@@ -94,7 +98,7 @@ export default function SiteNav() {
       <div className="hidden md:block">
         <a
           href={`mailto:${EMAIL}`}
-          className="text-sm font-medium text-zinc-900 transition duration-300 hover:-translate-y-0.5 hover:text-brand-700"
+          className={`-mx-3 block text-sm font-medium text-zinc-900 ${hoverBlock}`}
         >
           {EMAIL}
         </a>
@@ -175,6 +179,7 @@ export default function SiteNav() {
           </div>
         </nav>
       </div>
+      <div aria-hidden="true" className="scroll-line" />
     </header>
     </>
   );

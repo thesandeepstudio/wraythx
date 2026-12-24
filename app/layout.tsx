@@ -40,18 +40,19 @@ export const metadata: Metadata = {
   creator: "Sandeep. C",
   publisher: "wraythx",
   formatDetection: { telephone: false },
-  alternates: { canonical: `${siteUrl}${BASE_PATH}/` },
+  // "./" resolves to the current page, so each page gets its own address.
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: `${siteUrl}${BASE_PATH}/`,
+    url: "./",
     siteName: "wraythx",
     title: "wraythx — Visual Designer & Motion Artist",
     description:
       "Brand identities, motion graphics, and bold visual systems by Sandeep. C.",
       images: [
         {
-          url: `${siteUrl}${BASE_PATH}/og.png`,
+          url: `${siteUrl}/og.png`,
           width: 1200,
           height: 630,
           alt: "wraythx — Sandeep. C, visual designer: branding, motion, and graphic work",
@@ -63,7 +64,7 @@ export const metadata: Metadata = {
     title: "wraythx — Visual Designer & Motion Artist",
     description:
       "Brand identities, motion graphics, and bold visual systems by Sandeep. C.",
-    images: [`${siteUrl}${BASE_PATH}/og.png`],
+    images: [`${siteUrl}/og.png`],
   },
   icons: {
     icon: `${BASE_PATH}/icon.svg`,
@@ -86,12 +87,12 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": `${siteUrl}${BASE_PATH}/#person`,
+      "@id": `${siteUrl}/#person`,
       name: "Sandeep. C",
       alternateName: "wraythx",
       jobTitle: "Visual Designer",
-      url: `${siteUrl}${BASE_PATH}/`,
-      image: `${siteUrl}${BASE_PATH}/og.png`,
+      url: `${siteUrl}/`,
+      image: `${siteUrl}/og.png`,
       address: {
         "@type": "PostalAddress",
         addressCountry: "NP",
@@ -114,11 +115,10 @@ const jsonLd = {
     },
     {
       "@type": "ProfessionalService",
-      "@id": `${siteUrl}${BASE_PATH}/#service`,
+      "@id": `${siteUrl}/#service`,
       name: "wraythx",
-      url: `${siteUrl}${BASE_PATH}/`,
-      image: `${siteUrl}${BASE_PATH}/og.png`,
-      priceRange: "$$",
+      url: `${siteUrl}/`,
+      image: `${siteUrl}/og.png`,
       email: `mailto:${EMAIL}`,
       address: {
         "@type": "PostalAddress",
@@ -129,7 +129,7 @@ const jsonLd = {
         { "@type": "Country", name: "Nepal" },
         { "@type": "Place", name: "Global" },
       ],
-      founder: { "@id": `${siteUrl}${BASE_PATH}/#person` },
+      founder: { "@id": `${siteUrl}/#person` },
       sameAs: [
         "https://www.behance.net/daboistudio",
         "https://www.instagram.com/wraythx/",
@@ -172,6 +172,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} ${displaySerif.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-white text-zinc-900">
@@ -191,9 +192,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <PageTransitions />
         <ServiceWorkerRegister />
-        <main id="main-content" tabIndex={-1}>
-          {children}
-        </main>
+        {children}
       </body>
     </html>
   );
