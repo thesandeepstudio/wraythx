@@ -297,15 +297,16 @@ export const projects: Project[] = [
     tools: "Photoshop",
     summary:
       "Match day, score and quote posts for football, basketball and cricket.",
-    image: "/assets/projects/sports-posts/01.webp",
-    imageWidth: 1080,
-    imageHeight: 1350,
+    image: "/assets/projects/sports-posts/cover.webp",
+    imageWidth: 1920,
+    imageHeight: 1080,
     badge: "",
     story: [
       ["The project", "A personal set of sports posts. Each one has its own color and its own layout, built around one player. Not made for the players, teams or events."],
       ["Photo credits", "Photos from Wikimedia Commons, edited. Bryan Berlin (Messi, Mbappé, Bellingham, Modrić, Kane), Eric.Jason.Cross (Messi stadium), YantsImages (Ronaldo) and Granada (Neymar): CC BY-SA 4.0, and these posts are shared under the same license. Biso (Yamal): CC BY 4.0. Erik Drost (Curry, LeBron) and Dun.can (Kohli): CC BY 2.0."],
     ],
     gallery: [
+      page("sports-posts/01.webp", 1080, 1350, "Sports post: Lionel Messi, one game, one dream"),
       page("sports-posts/02.webp", 1080, 1350, "Sports post: Neymar, match day, Austria v Brazil"),
       page("sports-posts/03.webp", 1080, 1350, "Sports post: Kylian Mbappé, France 3, Sweden 0"),
       page("sports-posts/04.webp", 1080, 1350, "Sports post: Jude Bellingham, “The pressure is no problem.”"),
