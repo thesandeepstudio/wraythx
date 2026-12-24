@@ -35,7 +35,7 @@ dl.facts {
   font-weight: 600;
 }
 
-/* Cover, then the words. Tall covers sit beside the words instead. */
+/* The words, then the cover. Tall covers sit beside the words instead. */
 section.body {
   display: grid;
   gap: 72px 32px;
@@ -43,6 +43,40 @@ section.body {
 
 .words {
   align-self: start;
+}
+
+.intro {
+  max-width: 38em;
+  margin-top: 28px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+
+.story {
+  display: grid;
+  gap: 24px;
+  max-width: 38em;
+  margin-top: 28px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+
+.story dt {
+  font-weight: 600;
+  color: #047857;
+}
+
+/* The cover touches the pictures below it */
+section.joined {
+  padding-bottom: 0;
+}
+
+.joined > div:last-child {
+  outline: none;
 }
 
 .behance {
@@ -57,10 +91,14 @@ section.body {
   text-underline-offset: 5px;
 }
 
-/* More pictures: half width, or full width when wide */
+/* More pictures: half width, or full width when wide. They touch, so the
+   project reads as one piece; no outline, or it would draw a seam. */
 .gallery {
   display: grid;
-  gap: 32px;
+}
+
+.gallery > div > div {
+  outline: none;
 }
 
 /* Next project */
@@ -116,9 +154,11 @@ a.next h2 {
 
   section.tall {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
   }
 
   .tall .words {
+    order: 1;
     position: sticky;
     top: 85px;
   }
@@ -146,10 +186,6 @@ a.next h2 {
 
   section.body {
     gap: 40px;
-  }
-
-  .gallery {
-    gap: 16px;
   }
 
   .behance {

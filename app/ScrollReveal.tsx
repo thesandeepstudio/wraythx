@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { isTouch, revealText } from "./components/touchReveal";
 
 import "./ScrollReveal.css";
 
@@ -74,6 +75,9 @@ const ScrollReveal = ({
       return;
     }
 
+    // Phones: one reveal for the whole text instead of one blur per word.
+    if (isTouch()) return revealText(el);
+
     const scroller =
       scrollContainerRef && scrollContainerRef.current
         ? scrollContainerRef.current
@@ -82,8 +86,6 @@ const ScrollReveal = ({
     const wordElements = gsap.utils.toArray<HTMLElement>(
       el.querySelectorAll(".word"),
     );
-
-    const isSmallScreen = window.matchMedia("(max-width: 640px)").matches;
 
     const timeline = gsap.timeline({
       defaults: { ease: "expo.out" },
@@ -105,7 +107,7 @@ const ScrollReveal = ({
       0,
     );
 
-    const stagger = isSmallScreen ? 0.03 : 0.05;
+    const stagger = 0.05;
 
     wordElements.forEach((word, index) => {
       timeline.fromTo(

@@ -28,6 +28,8 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  // Videos are fetched in parts, which the cache cannot store.
+  if (event.request.headers.has("range") || url.pathname.endsWith(".mp4")) return;
 
   // HTML navigations: network-first so redeploys show immediately;
   // fall back to cache only when offline.

@@ -83,6 +83,7 @@ const selectedClients: Client[] = [
   {
     name: "Tato Na Charo",
     detail: "Thumbnails, logo, motion graphics · comedy channel",
+    project: "Tato Na Charo | Channel Branding",
   },
   {
     name: "Khicha Studio",

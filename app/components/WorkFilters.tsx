@@ -3,10 +3,23 @@
 import { useEffect, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Project } from "@/lib/projects";
+import { ProjectList } from "./ClientList";
 import { WorkColumns } from "./WorkGrid";
 import styles from "./WorkGrid.module.css";
 
 const filters = ["All", "Branding", "Motion", "Graphic", "Packaging"];
+
+// Shown as large covers under "All"; every other project is a row below them.
+const best = [
+  "Jaya Durga Jewellers | Social Media Campaign",
+  "HotBox | Buddha Design",
+  "PIPE420 | Brand Guidelines",
+  "MilanTails | Packaging & Product Images",
+  "Jawaaf Consulting Academy | Social Media Design",
+  "Nori Cafe | Stories & Reels",
+  "LamourFits | Tee Designs",
+  "Drool | Social Media Designs",
+];
 
 const pick = (projects: Project[], filter: string) =>
   projects
@@ -36,6 +49,11 @@ function split(projects: Project[]) {
 export default function WorkFilters({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState("All");
   const visible = pick(projects, active);
+  const covers =
+    active === "All"
+      ? best.flatMap((title) => visible.find((p) => p.title === title) ?? [])
+      : visible;
+  const rows = visible.filter((project) => !covers.includes(project));
 
   // A filter changes the page height, so scroll animations must re-measure.
   useEffect(() => {
@@ -64,10 +82,16 @@ export default function WorkFilters({ projects }: { projects: Project[] }) {
       {/* new key per filter, so the covers open again */}
       <WorkColumns
         key={active}
-        columns={split(visible)}
-        order={visible}
+        columns={split(covers)}
+        order={covers}
         summary
       />
+      {rows.length ? (
+        <div className={styles.more}>
+          <h2>More projects</h2>
+          <ProjectList projects={rows} />
+        </div>
+      ) : null}
     </>
   );
 }

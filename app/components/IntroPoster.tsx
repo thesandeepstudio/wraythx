@@ -9,7 +9,7 @@ import styles from "./PosterWall.module.css";
 
 const stats = [
   { value: 4, suffix: "+", label: "Years experience", href: "/about" },
-  { value: 18, suffix: "+", label: "Projects delivered", href: "/work" },
+  { value: 25, suffix: "+", label: "Projects", href: "/work" },
   { value: 12, suffix: "+", label: "Happy clients", href: "/about#clients" },
 ];
 

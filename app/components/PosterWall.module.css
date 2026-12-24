@@ -203,6 +203,13 @@
   white-space: nowrap;
 }
 
+/* Phones: blurring this on every scroll step is too heavy, it reveals once. */
+@media (hover: none), (max-width: 767px) {
+  .headline {
+    filter: none;
+  }
+}
+
 .letsMake {
   transform: translateX(calc(var(--shift, 0) * -2.5vw));
 }

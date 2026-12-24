@@ -39,6 +39,7 @@ const ClickSpark = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const sparksRef = useRef<Spark[]>([]);
   const animationFrameRef = useRef<number | null>(null);
+  const startRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -114,14 +115,20 @@ const ClickSpark = ({
         return true;
       });
 
-      animationFrameRef.current = window.requestAnimationFrame(draw);
+      // Rest when there is nothing to draw: this canvas covers the screen.
+      animationFrameRef.current = sparksRef.current.length
+        ? window.requestAnimationFrame(draw)
+        : null;
     };
 
-    animationFrameRef.current = window.requestAnimationFrame(draw);
+    startRef.current = () => {
+      animationFrameRef.current ??= window.requestAnimationFrame(draw);
+    };
 
     return () => {
       if (animationFrameRef.current !== null) {
         window.cancelAnimationFrame(animationFrameRef.current);
+        animationFrameRef.current = null;
       }
     };
   }, [duration, easeFunc, extraScale, sparkColor, sparkSize, sparkRadius]);
@@ -146,6 +153,7 @@ const ClickSpark = ({
     }));
 
     sparksRef.current.push(...newSparks);
+    startRef.current();
   };
 
   return (

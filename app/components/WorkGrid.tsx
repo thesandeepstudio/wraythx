@@ -13,6 +13,7 @@ import {
 } from "@/lib/projects";
 import { BASE_PATH } from "@/lib/site";
 import ScrollFade from "./ScrollFade";
+import { isTouch, revealPicture } from "./touchReveal";
 import next from "../projects/[slug]/Project.module.css";
 import styles from "./WorkGrid.module.css";
 
@@ -21,19 +22,27 @@ gsap.registerPlugin(ScrollTrigger);
 const pick = (titles: string[]) =>
   titles.flatMap((title) => projects.find((p) => p.title === title) ?? []);
 
+// Both columns end at about the same height; check that after a change here.
 const featured = [
   pick([
-    "Drool | Social Media Designs",
+    "Jaya Durga Jewellers | Social Media Campaign",
     "PIPE420 | Brand Guidelines",
     "HotBox | Buddha Design",
+    "Drool | Social Media Designs",
   ]),
   pick([
-    "Plutus Paradox | Clothing Brand",
-    "Pizza Co. | Social Media Ads Design",
+    "Nori Cafe | Stories & Reels",
+    "MilanTails | Packaging & Product Images",
     "NCS Edits | Motion Video Series",
-    "Motion Design for Lakes & Hill Realty",
+    "Plutus Paradox | Clothing Brand",
   ]),
 ];
+
+// On phones: one from each column in turn
+const featuredOrder = (featured[0] ?? []).flatMap((project, index) => [
+  project,
+  ...(featured[1]?.slice(index, index + 1) ?? []),
+]);
 
 /** Picture that opens up, from blurred to sharp, as it scrolls in. */
 export function Reveal({
@@ -51,6 +60,7 @@ export function Reveal({
     const el = frame.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (isTouch()) return revealPicture(el);
     const timeline = gsap.timeline({
       defaults: { duration: 1.1, ease: "expo.out" },
       scrollTrigger: { trigger: el, start: "top 88%", once: true },
@@ -221,7 +231,7 @@ export default function WorkGrid() {
           View all work
         </Link>
       </ScrollFade>
-      <WorkColumns columns={featured} />
+      <WorkColumns columns={featured} order={featuredOrder} />
     </section>
   );
 }

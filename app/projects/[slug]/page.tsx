@@ -5,6 +5,9 @@ import ClickSpark from "@/app/ClickSpark";
 import SiteNav from "@/app/components/SiteNav";
 import { ContactPoster } from "@/app/components/PosterWall";
 import { Cover, NextProject, Reveal } from "@/app/components/WorkGrid";
+import PostGrid from "@/app/components/PostGrid";
+import VideoRow from "@/app/components/VideoRow";
+import ScrollFade from "@/app/components/ScrollFade";
 import ScrollReveal from "@/app/ScrollReveal";
 import poster from "@/app/components/PosterWall.module.css";
 import page from "@/app/about/About.module.css";
@@ -70,6 +73,7 @@ export default async function ProjectPage({
   const next = projects[(index + 1) % projects.length] ?? projects[0];
   if (!next) notFound();
   const [name, job] = project.title.split(" | ");
+  const shown = Boolean(project.gallery || project.videos);
   const tall = (project.imageHeight ?? 0) >= (project.imageWidth ?? 1);
 
   return (
@@ -100,14 +104,8 @@ export default async function ProjectPage({
         </section>
 
         <section
-          className={`${page.section} ${styles.body} ${tall ? styles.tall : ""}`}
+          className={`${page.section} ${styles.body} ${tall ? styles.tall : ""} ${shown ? styles.joined : ""}`}
         >
-          <Cover
-            project={project}
-            sizes={tall ? "(max-width: 767px) 100vw, 50vw" : "100vw"}
-            alt={project.title}
-            eager
-          />
           <div className={styles.words}>
             <ScrollReveal
               baseRotation={0}
@@ -116,7 +114,24 @@ export default async function ProjectPage({
             >
               {project.summary}
             </ScrollReveal>
-            {project.gallery ? null : (
+            {project.intro ? (
+              <ScrollFade className={styles.intro}>
+                <p>{project.intro}</p>
+              </ScrollFade>
+            ) : null}
+            {project.story ? (
+              <ScrollFade>
+                <dl className={styles.story}>
+                  {project.story.map(([heading, text]) => (
+                    <div key={heading}>
+                      <dt>{heading}</dt>
+                      <dd>{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </ScrollFade>
+            ) : null}
+            {!project.link || (shown && !project.story) ? null : (
               <a
                 href={project.link}
                 target="_blank"
@@ -127,11 +142,22 @@ export default async function ProjectPage({
               </a>
             )}
           </div>
+          <Cover
+            project={project}
+            sizes={tall ? "(max-width: 767px) 100vw, 50vw" : "100vw"}
+            alt={project.title}
+            eager
+          />
         </section>
 
-        {project.gallery ? (
+        {project.gallery && project.posts ? (
+          <section className={page.section}>
+            <PostGrid pictures={project.gallery} />
+            {project.videos ? <VideoRow videos={project.videos} /> : null}
+          </section>
+        ) : shown ? (
           <section className={`${page.section} ${styles.gallery}`}>
-            {project.gallery.map((picture) => (
+            {project.gallery?.map((picture) => (
               <div
                 key={picture.src}
                 className={picture.wide ? styles.wide : undefined}
@@ -144,6 +170,11 @@ export default async function ProjectPage({
                 />
               </div>
             ))}
+            {project.videos ? (
+              <div className={styles.wide}>
+                <VideoRow videos={project.videos} />
+              </div>
+            ) : null}
           </section>
         ) : null}
 

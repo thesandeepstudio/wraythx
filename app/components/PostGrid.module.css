@@ -1,0 +1,102 @@
+/* Posts touch, so no outline: it would draw a seam. Put posts of the same
+   shape next to each other, so every row is level. Six columns: a post takes
+   two, or three when it has to fill a row (see widths in PostGrid.tsx). */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+}
+
+.post > div {
+  outline: none;
+}
+
+.post {
+  display: block;
+  grid-column: span 2;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+.half {
+  grid-column: span 3;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.post:focus-visible,
+.bar button:focus-visible {
+  outline: 3px solid #17c37b;
+  outline-offset: -3px;
+}
+
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 20px;
+  background: rgb(4 35 26 / 0.96);
+  color: #fff;
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.large {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: calc(100dvh - 108px);
+  object-fit: contain;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.bar span {
+  min-width: 64px;
+  text-align: center;
+}
+
+.bar button {
+  min-height: 48px;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .bar button:hover {
+    background: #17c37b;
+    color: #04231a;
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .post {
+    grid-column: span 1;
+  }
+
+  .wide,
+  .last {
+    grid-column: 1 / -1;
+  }
+}

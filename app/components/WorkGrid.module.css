@@ -49,6 +49,25 @@
   gap: 56px;
 }
 
+.more {
+  padding-top: 120px;
+}
+
+.more h2 {
+  padding-bottom: 40px;
+  font-size: clamp(36px, 4.4vw, 64px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.more h3 {
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
 .tile {
   --x: 0;
   --y: 0;
@@ -60,6 +79,10 @@
   background: #f4f4f5;
   outline: 1px solid rgb(4 35 26 / 0.1);
   outline-offset: -1px;
+}
+
+.frame > div {
+  position: relative;
 }
 
 .cover {

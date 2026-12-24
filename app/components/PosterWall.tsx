@@ -12,6 +12,7 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BASE_PATH, EMAIL } from "@/lib/site";
+import { isTouch, revealText } from "./touchReveal";
 import styles from "./PosterWall.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -236,9 +237,18 @@ function Word({ wide, stacked }: { wide: Line[]; stacked: Line[] }) {
 }
 
 export function ContactPoster() {
+  const headline = useRef<HTMLHeadingElement | null>(null);
+
+  useEffect(() => {
+    const el = headline.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (isTouch()) return revealText(el);
+  }, []);
+
   return (
     <Poster id="contact" theme={styles.contact}>
-      <h2 className={styles.headline}>
+      <h2 ref={headline} className={styles.headline}>
         <span className={styles.letsMake}>
           <span>Let&apos;s</span> <span>make</span>
         </span>{" "}

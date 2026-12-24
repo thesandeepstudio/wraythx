@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { isTouch, revealText } from "./touchReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,6 +21,7 @@ const ScrollFade = ({
     if (!el) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (isTouch()) return revealText(el);
 
     const tween = gsap.fromTo(
       el,
