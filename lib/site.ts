@@ -3,7 +3,7 @@ export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 // The one main address, also for the GitHub Pages copy (which has a base path).
 export const SITE_URL = "https://wraythx.vercel.app";
 
-export const EMAIL = "thesandeep2080@gmail.com";
+export const EMAIL = "wraythxx@gmail.com";
 
 export function mailto(subject?: string, body?: string): string {
   const params = new URLSearchParams();
