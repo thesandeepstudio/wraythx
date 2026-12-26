@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { EMAIL } from "@/lib/site";
+import { EMAIL, START_PROJECT } from "@/lib/site";
 
 const navLinks = [
   { href: "/about", label: "About" },
@@ -95,14 +95,12 @@ export default function SiteNav() {
         ))}
       </nav>
 
-      <div className="hidden md:block">
-        <a
-          href={`mailto:${EMAIL}`}
-          className={`-mx-3 block text-sm font-medium text-zinc-900 ${hoverBlock}`}
-        >
-          {EMAIL}
-        </a>
-      </div>
+      <a
+        href={START_PROJECT}
+        className="ml-auto mr-2 flex min-h-[44px] items-center bg-[#04231a] px-4 text-sm font-semibold tracking-[-0.02em] text-white transition-colors duration-150 hover:bg-[#17c37b] hover:text-[#04231a] md:m-0 md:min-h-[36px]"
+      >
+        Start a project
+      </a>
 
       <button
         type="button"

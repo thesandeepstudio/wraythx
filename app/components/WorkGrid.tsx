@@ -25,16 +25,16 @@ const pick = (titles: string[]) =>
 // Both columns end at about the same height; check that after a change here.
 const featured = [
   pick([
-    "Jaya Durga Jewellers | Social Media Campaign",
-    "PIPE420 | Brand Guidelines",
-    "HotBox | Buddha Design",
-    "Drool | Social Media Designs",
-  ]),
-  pick([
+    "Sports Posts | Social Media Design",
     "Nori Cafe | Stories & Reels",
     "MilanTails | Packaging & Product Images",
     "NCS Edits | Motion Video Series",
-    "Plutus Paradox | Clothing Brand",
+  ]),
+  pick([
+    "Jaya Durga Jewellers | Social Media Campaign",
+    "Mantra | Menu Design",
+    "PIPE420 | Brand Guidelines",
+    "Drool | Social Media Designs",
   ]),
 ];
 

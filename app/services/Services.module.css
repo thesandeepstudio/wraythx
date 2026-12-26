@@ -13,6 +13,65 @@
   padding: 32px 0 104px;
 }
 
+/* Packages */
+.packages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.packages > li {
+  display: grid;
+}
+
+.package {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 24px;
+}
+
+.package p {
+  margin-top: 16px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.package h3 + p {
+  margin-top: 8px;
+  color: #047857;
+}
+
+.package p:last-of-type {
+  margin-bottom: 28px;
+}
+
+.package a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: auto;
+  padding: 0 18px;
+  background: #04231a;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.package a:hover {
+  background: #17c37b;
+  color: #04231a;
+}
+
+.package a:focus-visible {
+  outline: 3px solid #04231a;
+  outline-offset: 3px;
+}
+
 /* The text waits beside its picture while the picture scrolls past */
 .text {
   position: sticky;
@@ -44,6 +103,11 @@
   .list {
     padding-bottom: 24px;
     scroll-margin-top: 101px;
+  }
+
+  .packages {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
   }
 
   .service {

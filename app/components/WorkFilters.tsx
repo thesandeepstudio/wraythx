@@ -11,14 +11,16 @@ const filters = ["All", "Branding", "Motion", "Graphic", "Packaging"];
 
 // Shown as large covers under "All"; every other project is a row below them.
 const best = [
+  "Sports Posts | Social Media Design",
   "Jaya Durga Jewellers | Social Media Campaign",
-  "HotBox | Buddha Design",
-  "PIPE420 | Brand Guidelines",
-  "MilanTails | Packaging & Product Images",
-  "Jawaaf Consulting Academy | Social Media Design",
   "Nori Cafe | Stories & Reels",
-  "LamourFits | Tee Designs",
+  "Mantra | Menu Design",
+  "MilanTails | Packaging & Product Images",
+  "PIPE420 | Brand Guidelines",
+  "Jawaaf Consulting Academy | Social Media Design",
+  "HotBox | Buddha Design",
   "Drool | Social Media Designs",
+  "LamourFits | Tee Designs",
 ];
 
 const pick = (projects: Project[], filter: string) =>

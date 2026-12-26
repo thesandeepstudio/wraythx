@@ -8,7 +8,7 @@ import { Tile } from "../components/WorkGrid";
 import poster from "../components/PosterWall.module.css";
 import page from "../about/About.module.css";
 import { projects } from "@/lib/projects";
-import { SPARK } from "../../lib/site";
+import { mailto, SPARK } from "../../lib/site";
 import styles from "./Services.module.css";
 
 export const metadata: Metadata = {
@@ -56,6 +56,24 @@ const services = [
   },
 ];
 
+const packages = [
+  {
+    title: "Menu design",
+    who: "Cafes, restaurants and hotels",
+    text: "Your full menu, with a file for print and a version guests can read on a phone.",
+  },
+  {
+    title: "10 social posts",
+    who: "Cafes, shops and brands",
+    text: "Ten posts in one clear style, sized for Instagram and Facebook.",
+  },
+  {
+    title: "Logo design",
+    who: "New businesses",
+    text: "A logo with its colors and fonts, in files for print and web.",
+  },
+];
+
 export default function ServicesPage() {
   return (
     <ClickSpark {...SPARK}>
@@ -75,6 +93,32 @@ export default function ServicesPage() {
           >
             A focused set of services for building brands that are clear, distinctive, and made to last.
           </ScrollReveal>
+        </section>
+
+        <section id="packages" className={page.section}>
+          <ScrollFade>
+            <h2>Simple packages</h2>
+          </ScrollFade>
+          <ul className={styles.packages}>
+            {packages.map((item) => (
+              <li key={item.title} className={page.line}>
+                <ScrollFade className={styles.package}>
+                  <h3>{item.title}</h3>
+                  <p>{item.who}</p>
+                  <p>{item.text}</p>
+                  <a
+                    href={mailto(
+                      `Price for: ${item.title}`,
+                      `Hi Sandeep,\n\nI would like a price for: ${item.title}\nMy business:\nWhen I need it:\n`,
+                    )}
+                    aria-label={`Ask for a price: ${item.title}`}
+                  >
+                    Ask for a price
+                  </a>
+                </ScrollFade>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section id="list" className={styles.list}>

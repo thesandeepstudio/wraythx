@@ -196,12 +196,9 @@ export function PosterHero() {
         <br />
         Editing
       </p>
-      <p className={`${styles.corner} ${styles.bottomLeft}`}>
-        <strong>Graphic</strong>
-        <br />
-        Social
-        <br />
-        Packaging
+      <p className={`${styles.corner} ${styles.bottomLeft} ${styles.offer}`}>
+        Menus, posters, packaging and social media design for hotels, cafes and
+        brands.
       </p>
       <Link href="/work" className={`${styles.button} ${styles.bottomRight}`}>
         View all work

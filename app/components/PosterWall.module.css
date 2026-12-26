@@ -88,11 +88,11 @@
   box-shadow: 0 1px 2px rgb(4 35 26 / 0.5), 0 14px 28px rgb(4 35 26 / 0.35);
 }
 
-.blackHole { left: 3%; top: 50%; --r: -7deg; --d: 0.1s; --w: 14vw; }
+.blackHole { left: 3%; top: 40%; --r: -7deg; --d: 0.1s; --w: 14vw; }
 .rule { left: 23%; top: 8%; --r: 4deg; --d: 0.2s; --w: 13vw; }
 .ko { left: 36%; top: 45%; --r: -3deg; --d: 0.3s; --w: 17vw; }
 .clever { left: 56%; top: 6%; --r: 6deg; --d: 0.4s; --w: 13vw; }
-.confident { left: 20%; top: 57%; --r: -5deg; --d: 0.5s; --w: 13vw; }
+.confident { left: 20%; top: 43%; --r: -5deg; --d: 0.5s; --w: 13vw; }
 .good { left: 84%; top: 9%; --r: 8deg; --d: 0.6s; --w: 14vw; }
 
 @keyframes paste {
@@ -162,6 +162,22 @@
 .topRight { right: 24px; top: 24px; text-align: right; }
 .bottomLeft { left: 24px; bottom: 24px; }
 .bottomRight { right: 24px; bottom: 24px; }
+
+/* What I do and who for, on the first screen */
+.offer {
+  max-width: min(24ch, 100vw - 240px);
+  font-size: clamp(16px, 1.6vw, 28px);
+  font-weight: 600;
+  text-wrap: balance;
+  text-transform: none;
+}
+
+/* two lines on computers, so it stays under the posters */
+@media (min-width: 1024px) {
+  .offer {
+    max-width: 32vw;
+  }
+}
 
 .button {
   display: inline-flex;
@@ -497,6 +513,12 @@
   .serviceText {
     width: auto;
   }
+}
+
+/* short phones: lift the posters off the text below them */
+@media (max-width: 767px) and (max-height: 780px) {
+  .ko { top: 49%; }
+  .blackHole { top: 56%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

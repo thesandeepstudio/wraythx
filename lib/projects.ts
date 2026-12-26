@@ -794,17 +794,16 @@ const allProjects: Project[] = [
     year: "2025",
     tools: "Photoshop · Illustrator",
     summary: "Menu for Mantra Chiya and Khaja Ghar, a tea and snack house.",
-    image: "/assets/projects/mantra-menu/cover.webp",
+    image: "/assets/projects/mantra-menu/01.webp",
     imageWidth: 1600,
-    imageHeight: 1000,
+    imageHeight: 1131,
     badge: "",
     intro:
       "A two-sided menu in a dark and a light version. Small line drawings of tea and food sit behind the text, and the headings are in orange so guests can find things quickly.",
     gallery: [
-      page("mantra-menu/01.webp", 1192, 843, "Mantra: Dark menu: drinks and breakfast"),
-      page("mantra-menu/02.webp", 1192, 843, "Mantra: Dark menu: veggies, noodles and momo"),
-      page("mantra-menu/03.webp", 1192, 843, "Mantra: Light menu: drinks and breakfast"),
-      page("mantra-menu/04.webp", 1192, 843, "Mantra: Light menu: veggies, noodles and momo"),
+      page("mantra-menu/02.webp", 1600, 1131, "Mantra: Dark menu: veggies, noodles and momo", true),
+      page("mantra-menu/03.webp", 1600, 1131, "Mantra: Light menu: drinks and breakfast"),
+      page("mantra-menu/04.webp", 1600, 1131, "Mantra: Light menu: veggies, noodles and momo"),
     ],
   },
   {
