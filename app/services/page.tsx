@@ -38,6 +38,25 @@ const packages = [
   },
 ];
 
+const steps = [
+  {
+    title: "You write to me",
+    text: "Tell me about your business, what you need and when you need it. I reply within 48 hours.",
+  },
+  {
+    title: "I show you a first idea",
+    text: "You see the direction early, before I finish everything.",
+  },
+  {
+    title: "We make it better",
+    text: "You tell me what works and what to change.",
+  },
+  {
+    title: "You get the files",
+    text: "Final files, ready for print, social media or web.",
+  },
+];
+
 export default function ServicesPage() {
   return (
     <ClickSpark {...SPARK}>
@@ -82,6 +101,23 @@ export default function ServicesPage() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section id="how-i-work" className={page.section}>
+          <ScrollFade>
+            <h2>How I work</h2>
+          </ScrollFade>
+          <ol className={styles.steps}>
+            {steps.map((step, index) => (
+              <li key={step.title} className={page.line}>
+                <ScrollFade className={styles.package}>
+                  <p aria-hidden="true">{index + 1}</p>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </ScrollFade>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section id="list" className={styles.list}>

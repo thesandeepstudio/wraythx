@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
 const LIMIT = 300 * 1024;
-// Videos download only when a visitor taps play.
+// Videos download only when a visitor taps play, or scrolls to a looping one.
 const VIDEO_LIMIT = 8 * 1024 * 1024;
 
 function walk(dir) {

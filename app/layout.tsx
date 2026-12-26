@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s · wraythx",
   },
   description:
-    "Portfolio of Sandeep. C, a graphic designer in Kathmandu, Nepal. Menus, posters, packaging, branding and social media design for hotels, cafes and brands.",
+    "Portfolio of Sandeep. C, a graphic designer in Kathmandu, Nepal. Social media posts, T-shirt designs, branding, menus and packaging for clothing brands, cafes and shops.",
   authors: [{ name: "Sandeep. C", url: siteUrl }],
   creator: "Sandeep. C",
   publisher: "wraythx",

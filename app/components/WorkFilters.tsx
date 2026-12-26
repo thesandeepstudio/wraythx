@@ -14,6 +14,7 @@ const filters = [
   "Packaging",
   "Clothing",
   "Motion",
+  "Websites",
 ];
 
 // The chosen filter lives in the address (?type=branding), so Back and shared
@@ -39,16 +40,17 @@ const choose = (filter: string) => {
 
 // Shown as large covers under "All"; every other project is a row below them.
 const best = [
-  "Sports Posts | Social Media Design",
   "Jaya Durga Jewellers | Social Media Campaign",
-  "Nori Cafe | Stories & Reels",
-  "Mantra | Menu Design",
-  "MilanTails | Packaging & Product Images",
   "PIPE420 | Brand Guidelines",
+  "MilanTails | Packaging & Product Images",
   "Jawaaf Consulting Academy | Social Media Design",
   "HotBox | Buddha Design",
   "Drool | Social Media Designs",
   "LamourFits | Tee Designs",
+  "wraythx | Portfolio Website",
+  "Sports Posts | Social Media Design",
+  "Nori Cafe | Stories & Reels",
+  "Mantra | Menu Design",
 ];
 
 const pick = (projects: Project[], filter: string) =>

@@ -171,8 +171,8 @@ export function PosterHero() {
         Editing
       </p>
       <p className={`${styles.corner} ${styles.bottomLeft} ${styles.offer}`}>
-        Menus, posters, packaging and social media design for hotels, cafes and
-        brands.
+        Social media posts and <span className="whitespace-nowrap">T-shirt</span> designs for clothing brands, cafes and
+        shops.
       </p>
       <Link href="/work" className={`fill ${styles.button} ${styles.bottomRight}`}>
         View all work

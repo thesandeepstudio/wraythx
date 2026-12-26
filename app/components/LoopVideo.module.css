@@ -1,0 +1,38 @@
+.loop {
+  position: relative;
+  background: #000;
+}
+
+.loop video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.loop button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  background: rgb(4 35 26 / 0.55);
+  cursor: pointer;
+}
+
+.loop button:hover {
+  color: #04231a;
+  background: #17c37b;
+}
+
+.loop button:focus-visible {
+  outline: 3px solid #17c37b;
+  outline-offset: 2px;
+}
+
+.loop svg {
+  width: 20px;
+  height: 20px;
+}

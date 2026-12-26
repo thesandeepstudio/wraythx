@@ -7,6 +7,7 @@ import { ContactPoster } from "@/app/components/PosterWall";
 import { Cover, NextProject, Reveal } from "@/app/components/WorkGrid";
 import PostGrid from "@/app/components/PostGrid";
 import VideoRow from "@/app/components/VideoRow";
+import LoopVideo from "@/app/components/LoopVideo";
 import ScrollFade from "@/app/components/ScrollFade";
 import ScrollReveal from "@/app/ScrollReveal";
 import poster from "@/app/components/PosterWall.module.css";
@@ -160,12 +161,16 @@ export default async function ProjectPage({
                 key={picture.src}
                 className={picture.wide ? styles.wide : undefined}
               >
-                <Reveal
-                  picture={picture}
-                  sizes={
-                    picture.wide ? "100vw" : "(max-width: 767px) 100vw, 50vw"
-                  }
-                />
+                {picture.loop ? (
+                  <LoopVideo picture={picture} />
+                ) : (
+                  <Reveal
+                    picture={picture}
+                    sizes={
+                      picture.wide ? "100vw" : "(max-width: 767px) 100vw, 50vw"
+                    }
+                  />
+                )}
               </div>
             ))}
             {project.videos ? (
