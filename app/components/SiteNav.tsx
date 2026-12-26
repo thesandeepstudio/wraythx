@@ -73,7 +73,7 @@ export default function SiteNav() {
 
   return (
     <>
-    <header className="sticky top-0 z-50 flex w-full items-center justify-between border-b border-zinc-200 bg-white px-6 py-3 md:bg-white/90 md:backdrop-blur md:py-2 lg:px-[max(2rem,calc(50%-608px))] [@media(prefers-reduced-transparency:reduce)]:bg-white [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none">
+    <header className="sticky top-0 z-50 flex w-full items-center justify-between border-b border-zinc-200 bg-white px-6 py-3 md:py-2 lg:px-[max(2rem,calc(50%-608px))]">
 
       <Link
         href="/"

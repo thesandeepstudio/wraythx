@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useSyncExternalStore } from "react";
 import { slugify, type Project } from "@/lib/projects";
 import { ProjectList } from "./ClientList";
 import { WorkColumns } from "./WorkGrid";
@@ -86,15 +85,6 @@ export default function WorkFilters({ projects }: { projects: Project[] }) {
       ? best.flatMap((title) => visible.find((p) => p.title === title) ?? [])
       : visible;
   const rows = visible.filter((project) => !covers.includes(project));
-
-  // A filter changes the page height, so scroll animations must re-measure. Not
-  // when the page opens: that would stop it from starting at the top.
-  const measured = useRef(active);
-  useEffect(() => {
-    if (measured.current === active) return;
-    measured.current = active;
-    ScrollTrigger.refresh();
-  }, [active]);
 
   return (
     <>

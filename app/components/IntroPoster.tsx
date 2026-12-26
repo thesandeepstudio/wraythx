@@ -91,8 +91,6 @@ export default function IntroPoster() {
   return (
     <Poster id="about" theme={styles.intro}>
       <ScrollReveal
-        baseRotation={0}
-        blurStrength={6}
         textClassName={styles.bio}
         highlightedWords={["bold", "last"]}
       >

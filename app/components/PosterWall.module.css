@@ -52,8 +52,8 @@
 .word span {
   /* 64px = side gaps plus a scrollbar */
   font-size: min(var(--v) * (100vw - 64px) / 96, var(--v) * 1.68svh);
-  transform: translateX(calc(var(--shift, 0) * -2.5vw));
-  animation: line 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --dx: -2.5vw;
+  animation: line 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
 }
 
 /* The name rises into place, line by line */
@@ -69,10 +69,10 @@
 }
 
 .word .thin {
-  animation-delay: 0.12s;
+  --d: 0.12s;
   align-self: flex-end;
   font-weight: 200;
-  transform: translateX(calc(var(--shift, 0) * 2.5vw));
+  --dx: 2.5vw;
 }
 
 /* Pasted posters */
@@ -81,15 +81,15 @@
   z-index: 1;
   width: var(--w, 15vw);
   rotate: var(--r, 0deg);
-  transform: translateY(calc(var(--shift, 0) * var(--drift, -45px)));
   touch-action: pan-y;
   user-select: none;
+  --dy: -45px;
   animation: paste 0.45s cubic-bezier(0.2, 1.2, 0.4, 1) both;
   animation-delay: var(--d, 0s);
 }
 
-.sheet:nth-child(2n) { --drift: 35px; }
-.sheet:nth-child(3n) { --drift: -80px; }
+.sheet:nth-child(2n) { --dy: 35px; }
+.sheet:nth-child(3n) { --dy: -80px; }
 
 .sheet[data-selected="true"] {
   z-index: 2;
@@ -209,10 +209,8 @@
 }
 
 
-/* Contact headline: every line readable, stepping left to right.
-   Blurred while the section scrolls in, sharp once most of it is on screen. */
+/* Contact headline: every line readable, stepping left to right. */
 .headline {
-  filter: blur(max(0px, (-0.35 - var(--shift, 0)) * 18px));
   position: absolute;
   inset: 50% 24px auto;
   translate: 0 -50%;
@@ -225,20 +223,13 @@
   white-space: nowrap;
 }
 
-/* Phones: blurring this on every scroll step is too heavy, it reveals once. */
-@media (hover: none), (max-width: 767px) {
-  .headline {
-    filter: none;
-  }
-}
-
 .letsMake {
-  transform: translateX(calc(var(--shift, 0) * -2.5vw));
+  --dx: -2.5vw;
 }
 
 .something {
   align-self: center;
-  transform: translateX(calc(var(--shift, 0) * 2.5vw));
+  --dx: 2.5vw;
 }
 
 .lasting {
@@ -450,6 +441,55 @@
   letter-spacing: -0.02em;
 }
 
+/* Drift: type and prints move a little against the scroll. The browser ties this
+   to the scroll itself, without JavaScript. Older browsers show it standing still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .poster {
+      view-timeline: --poster;
+    }
+
+    /* the first poster starts at rest, the last one crosses the whole screen */
+    .hero { --from: 0; --range: exit; }
+    .contact { --from: -1; --range: cover; }
+
+    .word span {
+      animation:
+        line 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both,
+        drift linear both;
+      animation-timeline: auto, --poster;
+      animation-range: normal, var(--range);
+    }
+
+    .sheet {
+      animation:
+        paste 0.6s cubic-bezier(0.2, 1.2, 0.4, 1) var(--d, 0s) both,
+        drift linear both;
+      animation-timeline: auto, --poster;
+      animation-range: normal, var(--range);
+    }
+
+    .letsMake,
+    .something {
+      animation: drift linear both;
+      animation-timeline: --poster;
+      animation-range: var(--range);
+    }
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate(
+      calc(var(--from) * var(--dx, 0px)),
+      calc(var(--from) * var(--dy, 0px))
+    );
+  }
+  to {
+    transform: translate(var(--dx, 0px), var(--dy, 0px));
+  }
+}
+
 /* Print grain */
 .grain {
   position: absolute;
@@ -585,5 +625,13 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+  }
+}
+
+/* blending over the whole screen is slow on phones */
+@media (hover: none) {
+  .grain {
+    opacity: 0.07;
+    mix-blend-mode: normal;
   }
 }

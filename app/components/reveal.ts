@@ -1,8 +1,8 @@
-/** Lighter scroll reveals for phones and tablets. They run on the browser's own
-    animation engine, and big pictures never use a live blur filter. */
+/** Scroll reveals. They run on the browser's own animation engine and only move,
+    scale or fade, so they stay smooth. Never animate a blur filter here. */
 
-export const isTouch = () =>
-  window.matchMedia("(hover: none), (max-width: 767px)").matches;
+const still = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -19,17 +19,24 @@ function onceVisible(el: Element, show: () => void) {
   return () => observer.disconnect();
 }
 
-/** Text: one blur for the whole block. Returns the cleanup. */
-export function revealText(el: HTMLElement) {
+/** Text: rises and fades in as one block, or part by part when parts are given.
+    Returns the cleanup. */
+export function revealText(
+  el: HTMLElement,
+  parts: ArrayLike<HTMLElement> = [el],
+) {
+  if (still()) return () => {};
   el.style.opacity = "0.1";
   const stop = onceVisible(el, () => {
     el.style.opacity = "";
-    el.animate(
-      [
-        { opacity: 0.1, filter: "blur(6px)", transform: "translateY(20px)" },
-        { opacity: 1, filter: "blur(0px)", transform: "translateY(0)" },
-      ],
-      { duration: 700, easing: EASE },
+    Array.from(parts).forEach((part, index) =>
+      part.animate(
+        [
+          { opacity: 0.1, transform: "translateY(20px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        { duration: 800, delay: index * 35, easing: EASE, fill: "backwards" },
+      ),
     );
   });
   return () => {
@@ -40,6 +47,7 @@ export function revealText(el: HTMLElement) {
 
 /** Picture: a tiny copy stretched over it looks blurred, then fades away. */
 export function revealPicture(frame: HTMLElement) {
+  if (still()) return () => {};
   const inner = frame.firstElementChild as HTMLElement | null;
   const image = frame.querySelector("img");
   if (!inner || !image) return () => {};
@@ -77,7 +85,7 @@ export function revealPicture(frame: HTMLElement) {
       }).onfinish = () => soft.remove();
     }
     inner.animate([{ transform: "scale(1.08)" }, { transform: "scale(1)" }], {
-      duration: 900,
+      duration: 1200,
       easing: EASE,
     });
     inner.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 });

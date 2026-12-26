@@ -88,7 +88,7 @@ a {
   scale: 0.97;
 }
 
-/* Page change: the old page wipes up to green, the new one follows it */
+/* Page change: the old page slides up to green, the new one follows it */
 @supports (view-transition-name: root) {
   ::view-transition {
     background: #17c37b;
@@ -109,28 +109,22 @@ a {
   }
 
   ::view-transition-old(root) {
-    animation: vt-out 0.45s cubic-bezier(0.65, 0, 0.35, 1) both;
+    animation: vt-out 0.5s cubic-bezier(0.65, 0, 0.35, 1) both;
   }
 
   ::view-transition-new(root) {
-    animation: vt-in 0.55s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: vt-in 0.7s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   @keyframes vt-out {
-    from {
-      clip-path: inset(0 0 0 0);
-    }
     to {
-      clip-path: inset(0 0 100% 0);
+      transform: translateY(-100%);
     }
   }
 
   @keyframes vt-in {
     from {
-      clip-path: inset(100% 0 0 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
+      transform: translateY(100%);
     }
   }
 }

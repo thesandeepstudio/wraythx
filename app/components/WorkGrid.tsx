@@ -3,8 +3,6 @@
 import { useEffect, useRef, type PointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   projectHref,
   projects,
@@ -13,11 +11,9 @@ import {
 } from "@/lib/projects";
 import { BASE_PATH } from "@/lib/site";
 import ScrollFade from "./ScrollFade";
-import { isTouch, revealPicture } from "./touchReveal";
+import { revealPicture } from "./reveal";
 import next from "../projects/[slug]/Project.module.css";
 import styles from "./WorkGrid.module.css";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const pick = (titles: string[]) =>
   titles.flatMap((title) => projects.find((p) => p.title === title) ?? []);
@@ -56,51 +52,10 @@ export function Reveal({
 }) {
   const frame = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    const el = frame.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (isTouch()) return revealPicture(el);
-    const timeline = gsap.timeline({
-      defaults: { duration: 1.1, ease: "expo.out" },
-      scrollTrigger: { trigger: el, start: "top 88%", once: true },
-    });
-    timeline
-      .fromTo(
-        el,
-        { clipPath: "inset(100% 0% 0% 0%)" },
-        { clipPath: "inset(0% 0% 0% 0%)" },
-        0,
-      )
-      // Slower ease than the wipe, so the blur is still visible as it opens.
-      .fromTo(
-        el,
-        { filter: "blur(14px)" },
-        { filter: "blur(0px)", ease: "power2.out", clearProps: "filter" },
-        0,
-      )
-      .fromTo(el.firstElementChild, { scale: 1.25 }, { scale: 1 }, 0);
-    // Never open on an empty box: hold until the picture is in, 1.2s at most.
-    const image = el.querySelector("img");
-    let hold = 0;
-    if (image && !image.complete) {
-      const go = () => {
-        window.clearTimeout(hold);
-        timeline.timeScale(1);
-      };
-      timeline.eventCallback("onStart", () => {
-        if (image.complete) return;
-        timeline.timeScale(0.0001);
-        hold = window.setTimeout(go, 1200);
-        image.addEventListener("load", go, { once: true });
-      });
-    }
-    return () => {
-      window.clearTimeout(hold);
-      timeline.scrollTrigger?.kill();
-      timeline.kill();
-    };
-  }, []);
+  useEffect(
+    () => (frame.current ? revealPicture(frame.current) : undefined),
+    [],
+  );
 
   return (
     <div ref={frame} className={styles.frame}>

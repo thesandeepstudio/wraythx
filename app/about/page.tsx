@@ -116,8 +116,6 @@ export default function AboutPage() {
             <p>Est. 2022</p>
           </div>
           <ScrollReveal
-            baseRotation={0}
-            blurStrength={6}
             textClassName={poster.bio}
             highlightedWords={["bold", "expressive", "distinctive", "last"]}
           >

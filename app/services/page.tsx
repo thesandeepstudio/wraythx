@@ -50,8 +50,6 @@ export default function ServicesPage() {
           </h1>
           <p className={`${page.facts} ${page.note}`}>Social · Print · Brand · Motion</p>
           <ScrollReveal
-            baseRotation={0}
-            blurStrength={6}
             textClassName={poster.bio}
             highlightedWords={["clear", "distinctive", "last"]}
           >

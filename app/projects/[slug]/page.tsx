@@ -108,8 +108,6 @@ export default async function ProjectPage({
         >
           <div className={styles.words}>
             <ScrollReveal
-              baseRotation={0}
-              blurStrength={6}
               textClassName={poster.bio}
             >
               {project.summary}

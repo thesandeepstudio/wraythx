@@ -9,13 +9,9 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BASE_PATH, EMAIL } from "@/lib/site";
-import { isTouch, revealText } from "./touchReveal";
+import { revealText } from "./reveal";
 import styles from "./PosterWall.module.css";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const COVERS = `${BASE_PATH}/assets/project-thumbnails`;
 
@@ -31,8 +27,8 @@ type Print = {
 const percent = (offset: number, full: number, part: number) =>
   full === part ? 0 : (offset / (full - part)) * 100;
 
-/** Poster section. While it crosses the screen, --shift runs from -1 to 1 and
-    the CSS turns that into small moves of the type and prints. */
+/** Poster section. Its type and prints drift a little while it scrolls; that is
+    all in the CSS (see "Drift"). */
 export function Poster({
   theme,
   id,
@@ -42,36 +38,8 @@ export function Poster({
   id?: string;
   children: ReactNode;
 }) {
-  const section = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const el = section.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // The first poster is already in view on load, so it starts at rest.
-    const first = el.getBoundingClientRect().top + window.scrollY < 200;
-    const tween = gsap.fromTo(
-      el,
-      { "--shift": first ? 0 : -1 },
-      {
-        "--shift": 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: el,
-          start: first ? "top 100px" : "top bottom",
-          end: "bottom top",
-          scrub: 0.6,
-        },
-      },
-    );
-    return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
-    };
-  }, []);
-
   return (
-    <section ref={section} id={id} className={`${styles.poster} ${theme}`}>
+    <section id={id} className={`${styles.poster} ${theme}`}>
       {children}
       <div aria-hidden="true" className={styles.grain} />
     </section>
@@ -103,15 +71,21 @@ function Prints({ items, first = 0 }: { items: Print[]; first?: number }) {
     event.currentTarget.setPointerCapture(event.pointerId);
   };
 
-  const onMove = (event: PointerEvent<HTMLDivElement>, index: number) => {
+  const onMove = (event: PointerEvent<HTMLDivElement>) => {
     const start = drag.current;
     if (!start) return;
-    const next = { x: event.clientX - start.x, y: event.clientY - start.y };
-    setOffsets((all) => all.map((o, i) => (i === index ? next : o)));
+    // Moved directly, without a React render for every step of the mouse.
+    event.currentTarget.style.translate = `${event.clientX - start.x}px ${event.clientY - start.y}px`;
   };
 
-  const endDrag = () => {
+  const endDrag = (event: PointerEvent<HTMLDivElement>, index: number) => {
+    const start = drag.current;
+    if (!start) return;
     drag.current = null;
+    const [x = 0, y = 0] = event.currentTarget.style.translate
+      .split(" ")
+      .map(parseFloat);
+    setOffsets((all) => all.map((o, i) => (i === index ? { x, y } : o)));
   };
 
   return (
@@ -132,9 +106,9 @@ function Prints({ items, first = 0 }: { items: Print[]; first?: number }) {
             if (!drag.current) setSelected(index);
           }}
           onPointerDown={(event) => onDown(event, index)}
-          onPointerMove={(event) => onMove(event, index)}
-          onPointerUp={endDrag}
-          onPointerCancel={endDrag}
+          onPointerMove={onMove}
+          onPointerUp={(event) => endDrag(event, index)}
+          onPointerCancel={(event) => endDrag(event, index)}
         >
           <div
             className={styles.art}
@@ -236,12 +210,10 @@ function Word({ wide, stacked }: { wide: Line[]; stacked: Line[] }) {
 export function ContactPoster() {
   const headline = useRef<HTMLHeadingElement | null>(null);
 
-  useEffect(() => {
-    const el = headline.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (isTouch()) return revealText(el);
-  }, []);
+  useEffect(
+    () => (headline.current ? revealText(headline.current) : undefined),
+    [],
+  );
 
   return (
     <Poster id="contact" theme={styles.contact}>
