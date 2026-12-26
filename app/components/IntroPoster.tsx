@@ -22,17 +22,14 @@ function AnimatedStat({
   suffix: string;
   label: string;
 }) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(value);
   const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const frame = requestAnimationFrame(() => setCount(value));
-      return () => cancelAnimationFrame(frame);
-    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let animationFrame = 0;
     let observer: IntersectionObserver | null = null;
@@ -59,6 +56,8 @@ function AnimatedStat({
         if (entries[0]?.isIntersecting) {
           observer?.disconnect();
           runCount();
+        } else {
+          setCount(0); // still off screen, ready to count up
         }
       },
       { threshold: 0.4 },

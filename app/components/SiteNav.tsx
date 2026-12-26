@@ -24,8 +24,15 @@ export default function SiteNav() {
     if (!menuOpen) return;
     const original = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // Turned sideways the menu button is gone, so the page must scroll again.
+    const wide = window.matchMedia("(min-width: 768px)");
+    const close = () => setMenuOpen(false);
+    wide.addEventListener("change", close);
+    window.addEventListener("popstate", close);
     return () => {
       document.body.style.overflow = original;
+      wide.removeEventListener("change", close);
+      window.removeEventListener("popstate", close);
     };
   }, [menuOpen]);
 
@@ -70,7 +77,7 @@ export default function SiteNav() {
 
       <Link
         href="/"
-        className={`-mx-3 text-lg font-semibold leading-5 tracking-[-0.04em] text-zinc-900 ${hoverBlock}`}
+        className={`-mx-3 max-md:flex max-md:min-h-[44px] max-md:items-center text-lg font-semibold leading-5 tracking-[-0.04em] text-zinc-900 ${hoverBlock}`}
       >
         wraythx
       </Link>
@@ -97,7 +104,7 @@ export default function SiteNav() {
 
       <a
         href={START_PROJECT}
-        className="ml-auto mr-2 flex min-h-[44px] items-center bg-[#04231a] px-4 text-sm font-semibold tracking-[-0.02em] text-white transition-colors duration-150 hover:bg-[#17c37b] hover:text-[#04231a] md:m-0 md:min-h-[36px]"
+        className="fill ml-auto mr-2 flex min-h-[44px] items-center bg-[#04231a] px-4 text-sm font-semibold tracking-[-0.02em] text-white md:m-0 md:min-h-[36px]"
       >
         Start a project
       </a>
@@ -125,23 +132,26 @@ export default function SiteNav() {
         id="mobile-menu"
         aria-hidden={!menuOpen}
         inert={!menuOpen}
-        className={`absolute left-0 right-0 top-full z-40 overflow-hidden transition-[max-height,opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
+        className={`absolute left-0 right-0 top-full z-40 transition-[max-height,opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
           menuOpen
-            ? "max-h-96 translate-y-0 opacity-100"
-            : "pointer-events-none invisible max-h-0 -translate-y-2 opacity-0"
+            ? "max-h-[calc(100dvh-69px)] translate-y-0 overflow-y-auto opacity-100"
+            : "pointer-events-none invisible max-h-0 -translate-y-2 overflow-hidden opacity-0"
         }`}
       >
         <nav
           aria-label="Mobile navigation"
           className="flex flex-col overscroll-contain border-b border-zinc-200 bg-white px-6 py-6"
         >
-          {navLinks.map((link) => (
+          {navLinks.map((link, index) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
               aria-current={isActive(link.href) ? "page" : undefined}
-              className={`py-4 text-lg font-medium tracking-[-0.02em] transition duration-300 ${
+              style={{ transitionDelay: menuOpen ? `${80 + index * 60}ms` : "0ms" }}
+              className={`py-4 text-2xl font-semibold tracking-[-0.03em] transition duration-500 ${
+                menuOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+              } ${
                 isActive(link.href)
                   ? "text-brand-700 underline decoration-brand-700 decoration-2 underline-offset-8"
                   : "text-zinc-900"

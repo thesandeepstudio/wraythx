@@ -24,17 +24,11 @@
 .all {
   flex: none;
   padding: 12px 20px;
-  background: #04231a;
+  background-color: #04231a;
   color: #fff;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  transition: background-color 0.15s, color 0.15s;
-}
-
-.all:hover {
-  background: #17c37b;
-  color: #04231a;
 }
 
 .columns {
@@ -92,8 +86,16 @@
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-a:hover > .frame .cover {
-  transform: translate(calc(var(--x) * -3%), calc(var(--y) * -3%)) scale(1.06);
+/* mouse only: on phones a hover would stay stuck after a tap */
+@media (hover: hover) {
+  a:hover > .frame .cover {
+    transform: translate(calc(var(--x) * -3%), calc(var(--y) * -3%)) scale(1.06);
+  }
+
+  .tile:hover .name {
+    margin-left: 0;
+    background: #17c37b;
+  }
 }
 
 .caption {
@@ -122,11 +124,6 @@ a:hover > .frame .cover {
   line-height: 1.2;
   letter-spacing: -0.035em;
   transition: background-color 0.15s, margin 0.25s;
-}
-
-.tile:hover .name {
-  margin-left: 0;
-  background: #17c37b;
 }
 
 .job {
@@ -165,10 +162,11 @@ section.list {
 
 .filter {
   display: flex;
-  align-items: flex-start;
   gap: 6px;
-  padding: 4px 14px 10px;
-  font-size: clamp(28px, 4vw, 56px);
+  min-height: 44px;
+  align-items: center;
+  padding: 4px 14px 7px;
+  font-size: clamp(22px, 2.7vw, 38px);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.045em;

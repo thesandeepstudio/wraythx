@@ -1,4 +1,4 @@
-export function ArrowLeft({ className = "" }: { className?: string }) {
+function Arrow({ path }: { path: string }) {
   return (
     <svg
       width="16"
@@ -10,9 +10,11 @@ export function ArrowLeft({ className = "" }: { className?: string }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={className}
     >
-      <path d="M10 3 5 8l5 5" />
+      <path d={path} />
     </svg>
   );
 }
+
+export const ArrowLeft = () => <Arrow path="M10 3 5 8l5 5" />;
+export const ArrowRight = () => <Arrow path="m6 3 5 5-5 5" />;

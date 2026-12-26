@@ -80,7 +80,23 @@ export function Reveal({
         0,
       )
       .fromTo(el.firstElementChild, { scale: 1.25 }, { scale: 1 }, 0);
+    // Never open on an empty box: hold until the picture is in, 1.2s at most.
+    const image = el.querySelector("img");
+    let hold = 0;
+    if (image && !image.complete) {
+      const go = () => {
+        window.clearTimeout(hold);
+        timeline.timeScale(1);
+      };
+      timeline.eventCallback("onStart", () => {
+        if (image.complete) return;
+        timeline.timeScale(0.0001);
+        hold = window.setTimeout(go, 1200);
+        image.addEventListener("load", go, { once: true });
+      });
+    }
     return () => {
+      window.clearTimeout(hold);
       timeline.scrollTrigger?.kill();
       timeline.kill();
     };
@@ -227,7 +243,7 @@ export default function WorkGrid() {
     <section id="work" className={styles.work}>
       <ScrollFade className={styles.head}>
         <h2>Selected work</h2>
-        <Link href="/work" className={styles.all}>
+        <Link href="/work" className={`fill ${styles.all}`}>
           View all work
         </Link>
       </ScrollFade>

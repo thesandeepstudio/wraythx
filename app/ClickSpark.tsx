@@ -46,8 +46,8 @@ const ClickSpark = ({
     if (!canvas) return;
 
     const resizeCanvas = () => {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
+      const width = Math.round(window.innerWidth * window.devicePixelRatio);
+      const height = Math.round(window.innerHeight * window.devicePixelRatio);
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
@@ -87,6 +87,8 @@ const ClickSpark = ({
     if (!context) return;
 
     const draw = (timestamp: number) => {
+      const ratio = window.devicePixelRatio;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
       context.clearRect(0, 0, canvas.width, canvas.height);
 
       sparksRef.current = sparksRef.current.filter((spark) => {
@@ -134,8 +136,8 @@ const ClickSpark = ({
   }, [duration, easeFunc, extraScale, sparkColor, sparkSize, sparkRadius]);
 
   const handleClick = (event: MouseEvent<HTMLDivElement>) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    // Enter or Space on a button is a click at 0,0: no spark in the corner.
+    if (event.detail === 0) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;

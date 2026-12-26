@@ -1,25 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import PageTransitions from "./components/PageTransitions";
+import MailHelp from "./components/MailHelp";
 import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
+import { services } from "@/lib/services";
 import { BASE_PATH, SITE_URL, EMAIL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const displaySerif = Instrument_Serif({
-  variable: "--font-display-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
 });
 
 const siteUrl = SITE_URL;
@@ -31,11 +21,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "wraythx — Visual Designer & Motion Artist",
+    default: "wraythx — Graphic & Motion Designer in Kathmandu",
     template: "%s · wraythx",
   },
   description:
-    "Portfolio of Sandeep. C — a graphic and visual designer crafting brand identities, motion graphics, and bold visual systems that feel clear, distinctive, and made to last.",
+    "Portfolio of Sandeep. C, a graphic designer in Kathmandu, Nepal. Menus, posters, packaging, branding and social media design for hotels, cafes and brands.",
   authors: [{ name: "Sandeep. C", url: siteUrl }],
   creator: "Sandeep. C",
   publisher: "wraythx",
@@ -47,9 +37,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "./",
     siteName: "wraythx",
-    title: "wraythx — Visual Designer & Motion Artist",
-    description:
-      "Brand identities, motion graphics, and bold visual systems by Sandeep. C.",
+    // No title or text here, so each page shares its own.
       images: [
         {
           url: `${siteUrl}/og.png`,
@@ -59,13 +47,7 @@ export const metadata: Metadata = {
         },
       ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "wraythx — Visual Designer & Motion Artist",
-    description:
-      "Brand identities, motion graphics, and bold visual systems by Sandeep. C.",
-    images: [`${siteUrl}/og.png`],
-  },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: `${BASE_PATH}/icon.svg`,
     apple: {
@@ -96,7 +78,7 @@ const jsonLd = {
       address: {
         "@type": "PostalAddress",
         addressCountry: "NP",
-        addressLocality: "Nepal",
+        addressLocality: "Kathmandu",
       },
       sameAs: [
         "https://www.behance.net/daboistudio",
@@ -123,7 +105,7 @@ const jsonLd = {
       address: {
         "@type": "PostalAddress",
         addressCountry: "NP",
-        addressLocality: "Nepal",
+        addressLocality: "Kathmandu",
       },
       areaServed: [
         { "@type": "Country", name: "Nepal" },
@@ -137,32 +119,10 @@ const jsonLd = {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Design Services",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "Branding & Identity" },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "Motion Graphics" },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "Video Editing" },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "Graphic Design" },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "Social Media" },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "Packaging Design" },
-          },
-        ],
+        itemListElement: services.map((service) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: service.title },
+        })),
       },
     },
   ],
@@ -173,11 +133,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} ${displaySerif.variable} h-full antialiased`}
+      className={`${geistSans.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-white text-zinc-900">
-        <link rel="preconnect" href="https://www.behance.net" />
-        <link rel="preconnect" href="https://www.instagram.com" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -193,6 +151,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PageTransitions />
         <ServiceWorkerRegister />
         {children}
+        <MailHelp />
       </body>
     </html>
   );

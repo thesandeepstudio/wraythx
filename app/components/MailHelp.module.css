@@ -1,0 +1,58 @@
+.help {
+  position: fixed;
+  z-index: 60;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 460px;
+  margin-left: auto;
+  padding: 14px 8px 14px 20px;
+  background: #04231a;
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  outline: 2px solid #17c37b;
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.help p {
+  flex: 1;
+  min-width: 0;
+}
+
+.help strong {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.help button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.help p + button {
+  background: #17c37b;
+  color: #04231a;
+}
+
+.help button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}

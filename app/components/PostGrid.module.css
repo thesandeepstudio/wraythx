@@ -50,7 +50,34 @@
   gap: 20px;
 }
 
+.dialog[open] {
+  animation: open 0.3s ease-out;
+}
+
+.dialog::backdrop {
+  background: transparent;
+}
+
+/* the page behind stays still */
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes picture {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
 .large {
+  animation: picture 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   width: auto;
   max-width: 100%;
   height: auto;

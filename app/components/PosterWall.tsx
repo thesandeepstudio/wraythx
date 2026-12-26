@@ -200,7 +200,7 @@ export function PosterHero() {
         Menus, posters, packaging and social media design for hotels, cafes and
         brands.
       </p>
-      <Link href="/work" className={`${styles.button} ${styles.bottomRight}`}>
+      <Link href="/work" className={`fill ${styles.button} ${styles.bottomRight}`}>
         View all work
       </Link>
     </Poster>
@@ -296,7 +296,7 @@ export function ContactPoster() {
       <a
         href={`mailto:${EMAIL}`}
         aria-label={`Email ${EMAIL}`}
-        className={`${styles.button} ${styles.bottomRight} ${styles.email}`}
+        className={`fill ${styles.button} ${styles.bottomRight} ${styles.email}`}
       >
         {EMAIL}
       </a>

@@ -11,7 +11,7 @@ import { SPARK } from "../../lib/site";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Selected projects by wraythx — branding, motion graphics, video editing, graphic design, and social media work.",
+    "Selected projects by wraythx: social media posts, menus, posters, branding, packaging, clothing and motion design.",
 };
 
 export default function WorkPage() {
@@ -24,7 +24,7 @@ export default function WorkPage() {
           <h1>Selected Work</h1>
           <p>2022 — Present</p>
           <p className={`${page.note} ${styles.lead}`}>
-            Branding, motion graphics, video editing and graphic design —{" "}
+            Social media, menus, posters, branding, packaging and motion —{" "}
             {projects.length} projects from 2022 to present.
           </p>
         </section>

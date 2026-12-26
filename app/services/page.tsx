@@ -7,54 +7,18 @@ import { ContactPoster } from "../components/PosterWall";
 import { Tile } from "../components/WorkGrid";
 import poster from "../components/PosterWall.module.css";
 import page from "../about/About.module.css";
-import { projects } from "@/lib/projects";
+import { projects, slugify } from "@/lib/projects";
+import { services } from "@/lib/services";
+import Link from "next/link";
+import { ArrowRight } from "../components/Arrows";
 import { mailto, SPARK } from "../../lib/site";
 import styles from "./Services.module.css";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Branding, motion graphics, video editing, graphic design, social media, and packaging services by wraythx.",
+    "Social media design, menus and print, branding, packaging, motion and clothing design by wraythx, Kathmandu.",
 };
-
-const services = [
-  {
-    title: "Branding & Identity",
-    text: "Logos, guidelines, and full identity systems that make your brand unmistakable.",
-    detail: "Logo · Guidelines · Identity",
-    example: "PIPE420 | Brand Guidelines",
-  },
-  {
-    title: "Motion Graphics",
-    text: "Motion systems, promotions, and animated identities that bring still designs to life.",
-    detail: "Motion · Ads · Promo",
-    example: "Motion Design for Lakes & Hill Realty",
-  },
-  {
-    title: "Video Editing",
-    text: "Rhythmic, polished edits for music videos and content that hold attention.",
-    detail: "Editing · Sync · Polish",
-    example: "NCS Edits | Motion Video Series",
-  },
-  {
-    title: "Graphic Design",
-    text: "Tees, posters, and print that carry attitude and communicate clearly.",
-    detail: "Poster · Print · Illustration",
-    example: "Posters Collection | Poster Design",
-  },
-  {
-    title: "Social Media",
-    text: "Weekly content systems, ad creatives, and templates built to convert.",
-    detail: "Social · Content · Templates",
-    example: "Drool | Social Media Designs",
-  },
-  {
-    title: "Packaging Design",
-    text: "Label and print design that feels premium from shelf to hand.",
-    detail: "Label · Print · Packaging",
-    example: "Chimley Orchards | Packaging Design",
-  },
-];
 
 const packages = [
   {
@@ -84,7 +48,7 @@ export default function ServicesPage() {
           <h1>
             Design &amp; motion <span>for modern brands</span>
           </h1>
-          <p className={`${page.facts} ${page.note}`}>Brand · Visual · Motion</p>
+          <p className={`${page.facts} ${page.note}`}>Social · Print · Brand · Motion</p>
           <ScrollReveal
             baseRotation={0}
             blurStrength={6}
@@ -107,6 +71,7 @@ export default function ServicesPage() {
                   <p>{item.who}</p>
                   <p>{item.text}</p>
                   <a
+                    className="fill"
                     href={mailto(
                       `Price for: ${item.title}`,
                       `Hi Sandeep,\n\nI would like a price for: ${item.title}\nMy business:\nWhen I need it:\n`,
@@ -128,6 +93,7 @@ export default function ServicesPage() {
               return (
                 <li
                   key={service.title}
+                  id={slugify(service.title)}
                   className={`${page.line} ${styles.service}`}
                 >
                   <div className={styles.text}>
@@ -135,6 +101,9 @@ export default function ServicesPage() {
                       <h2>{service.title}</h2>
                       <p>{service.detail}</p>
                       <p>{service.text}</p>
+                      <Link href={`/work?type=${slugify(service.work)}`}>
+                        See the work <ArrowRight />
+                      </Link>
                     </ScrollFade>
                   </div>
                   {example ? <Tile project={example} /> : null}

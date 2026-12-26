@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { SIZES } from "./lib/image-sizes.mjs";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -12,7 +13,10 @@ const nextConfig: NextConfig = {
   basePath,
   assetPrefix: basePath || undefined,
   images: {
-    unoptimized: true,
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+    imageSizes: SIZES.slice(0, 1),
+    deviceSizes: [...SIZES.slice(1), 1920],
   },
 };
 

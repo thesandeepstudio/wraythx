@@ -1,13 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import type { Project } from "@/lib/projects";
+import { slugify, type Project } from "@/lib/projects";
 import { ProjectList } from "./ClientList";
 import { WorkColumns } from "./WorkGrid";
 import styles from "./WorkGrid.module.css";
 
-const filters = ["All", "Branding", "Motion", "Graphic", "Packaging"];
+const filters = [
+  "All",
+  "Social Media",
+  "Print & Menus",
+  "Branding",
+  "Packaging",
+  "Clothing",
+  "Motion",
+];
+
+// The chosen filter lives in the address (?type=branding), so Back and shared
+// links open the same list.
+const CHANGED = "worktype";
+const readType = () =>
+  new URLSearchParams(window.location.search).get("type") ?? "";
+const watchType = (update: () => void) => {
+  window.addEventListener("popstate", update);
+  window.addEventListener(CHANGED, update);
+  return () => {
+    window.removeEventListener("popstate", update);
+    window.removeEventListener(CHANGED, update);
+  };
+};
+const choose = (filter: string) => {
+  const url = new URL(window.location.href);
+  if (filter === "All") url.searchParams.delete("type");
+  else url.searchParams.set("type", slugify(filter));
+  window.history.replaceState(window.history.state, "", url);
+  window.dispatchEvent(new Event(CHANGED));
+};
 
 // Shown as large covers under "All"; every other project is a row below them.
 const best = [
@@ -49,7 +78,8 @@ function split(projects: Project[]) {
 }
 
 export default function WorkFilters({ projects }: { projects: Project[] }) {
-  const [active, setActive] = useState("All");
+  const type = useSyncExternalStore(watchType, readType, () => "");
+  const active = filters.find((filter) => slugify(filter) === type) ?? "All";
   const visible = pick(projects, active);
   const covers =
     active === "All"
@@ -57,8 +87,12 @@ export default function WorkFilters({ projects }: { projects: Project[] }) {
       : visible;
   const rows = visible.filter((project) => !covers.includes(project));
 
-  // A filter changes the page height, so scroll animations must re-measure.
+  // A filter changes the page height, so scroll animations must re-measure. Not
+  // when the page opens: that would stop it from starting at the top.
+  const measured = useRef(active);
   useEffect(() => {
+    if (measured.current === active) return;
+    measured.current = active;
     ScrollTrigger.refresh();
   }, [active]);
 
@@ -73,7 +107,7 @@ export default function WorkFilters({ projects }: { projects: Project[] }) {
           <button
             key={filter}
             type="button"
-            onClick={() => setActive(filter)}
+            onClick={() => choose(filter)}
             aria-pressed={active === filter}
             className={styles.filter}
           >

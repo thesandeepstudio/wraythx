@@ -41,6 +41,7 @@ function widths(pictures: Picture[]) {
 /** Social posts side by side. Tap one to see it large. */
 export default function PostGrid({ pictures }: { pictures: Picture[] }) {
   const dialog = useRef<HTMLDialogElement | null>(null);
+  const touchX = useRef<number | null>(null);
   const [open, setOpen] = useState<number | null>(null);
   const classes = widths(pictures);
   const picture = open === null ? undefined : pictures[open];
@@ -83,6 +84,18 @@ export default function PostGrid({ pictures }: { pictures: Picture[] }) {
         onKeyDown={(event) => {
           if (event.key === "ArrowLeft") step(-1);
           if (event.key === "ArrowRight") step(1);
+        }}
+        onTouchStart={(event) => {
+          // two fingers is a zoom, not a swipe
+          touchX.current =
+            event.touches.length === 1 ? (event.touches[0]?.clientX ?? null) : null;
+        }}
+        onTouchEnd={(event) => {
+          const from = touchX.current;
+          const to = event.changedTouches[0]?.clientX;
+          touchX.current = null;
+          if (from === null || to === undefined) return;
+          if (Math.abs(to - from) > 50) step(to < from ? 1 : -1);
         }}
       >
         {picture ? (

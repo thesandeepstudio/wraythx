@@ -123,7 +123,7 @@ const allProjects: Project[] = [
   },
   {
     title: "LamourFits | Tee Designs",
-    category: "Graphic",
+    category: "Clothing",
     year: "2025",
     tools: "Photoshop · Illustrator",
     summary: "Illustrated tee artwork for LamourFits.",
@@ -177,7 +177,7 @@ const allProjects: Project[] = [
   },
   {
     title: "HotBox | Buddha Design",
-    category: "Graphic",
+    category: "Clothing",
     year: "2025",
     tools: "Photoshop · Illustrator",
     summary: "Psychedelic Buddha artwork for HotBox.",
@@ -213,7 +213,7 @@ const allProjects: Project[] = [
   },
   {
     title: "Drool | Social Media Designs",
-    category: "Graphic",
+    category: "Social Media",
     year: "2024",
     tools: "Photoshop · Illustrator",
     summary: "Social content system and templates for Drool — cloud kitchen brand.",
@@ -352,7 +352,7 @@ const allProjects: Project[] = [
   },
   {
     title: "Posters Collection | Poster Design",
-    category: "Graphic",
+    category: "Print & Menus",
     year: "2023",
     tools: "Photoshop · Illustrator",
     summary: "A curated series of typographic and editorial posters.",
@@ -385,7 +385,7 @@ const allProjects: Project[] = [
   {
     title: "Pizza Co. | Social Media Ads Design",
     hidden: true,
-    category: "Graphic",
+    category: "Social Media",
     year: "2022",
     tools: "Photoshop · Illustrator",
     summary: "Appetizing ad creatives for Pizza Co.'s social feeds.",
@@ -410,7 +410,7 @@ const allProjects: Project[] = [
   },
   {
     title: "Plutus Paradox | Tee Design",
-    category: "Graphic",
+    category: "Clothing",
     year: "2023",
     tools: "Photoshop · Illustrator",
     summary: "Tee print artwork for Plutus Paradox.",
@@ -477,7 +477,7 @@ const allProjects: Project[] = [
   },
   {
     title: "Jawaaf Consulting Academy | Social Media Design",
-    category: "Graphic",
+    category: "Social Media",
     year: "2025",
     tools: "Photoshop · Illustrator",
     summary: 
@@ -522,7 +522,7 @@ const allProjects: Project[] = [
   },
   {
     title: "Jaya Durga Jewellers | Social Media Campaign",
-    category: "Graphic",
+    category: "Social Media",
     year: "2026",
     tools: "Photoshop",
     summary: "Social media campaign for Jaya Durga Jewellers, a jewellery shop in Kathmandu.",
@@ -560,7 +560,7 @@ const allProjects: Project[] = [
   },
   {
     title: "Nori Cafe | Stories & Reels",
-    category: "Graphic",
+    category: "Social Media",
     year: "2026",
     tools: "Photoshop · After Effects",
     summary: "Daily stories and reels for Nori Cafe.",
@@ -644,7 +644,7 @@ const allProjects: Project[] = [
   },
   {
     title: "Sarathi | Electric Scooter Posts",
-    category: "Graphic",
+    category: "Social Media",
     year: "2026",
     tools: "Photoshop",
     summary: "Social media posts for Sarathi electric scooters.",
@@ -664,7 +664,7 @@ const allProjects: Project[] = [
   },
   {
     title: "Doorman | Product Catalogue",
-    category: "Graphic",
+    category: "Print & Menus",
     year: "2026",
     tools: "Photoshop · Illustrator",
     summary: "A 28-page product catalogue for Doorman, a door and furniture hardware brand.",
@@ -681,7 +681,7 @@ const allProjects: Project[] = [
   },
   {
     title: "Global Park Study Centre | Social Media Design",
-    category: "Graphic",
+    category: "Social Media",
     year: "2025",
     tools: "Photoshop · After Effects",
     summary: "Social media posts and videos for Global Park Study Centre.",
@@ -710,7 +710,7 @@ const allProjects: Project[] = [
   },
   {
     title: "Posters Vol. 2 | Music, Sport & Comedy",
-    category: "Graphic",
+    category: "Print & Menus",
     year: "2026",
     tools: "Photoshop",
     summary: "Posters about music, football and live comedy.",
@@ -762,7 +762,7 @@ const allProjects: Project[] = [
   },
   {
     title: "Social Posts | Cafes, Events & Shops",
-    category: "Graphic",
+    category: "Social Media",
     year: "2026",
     tools: "Photoshop",
     summary: "Single posts for cafes, events, shops and study centres.",
@@ -790,7 +790,7 @@ const allProjects: Project[] = [
   },
   {
     title: "Mantra | Menu Design",
-    category: "Graphic",
+    category: "Print & Menus",
     year: "2025",
     tools: "Photoshop · Illustrator",
     summary: "Menu for Mantra Chiya and Khaja Ghar, a tea and snack house.",
@@ -825,7 +825,7 @@ const allProjects: Project[] = [
   },
   {
     title: "HotBox | Faces Tee",
-    category: "Graphic",
+    category: "Clothing",
     year: "2023",
     tools: "Illustrator · After Effects",
     summary: "A second T-shirt design for HotBox, in four colors.",
@@ -852,7 +852,7 @@ const allProjects: Project[] = [
   },
   {
     title: "Illustrations | Characters & Fan Art",
-    category: "Graphic",
+    category: "Illustration",
     year: "2023",
     tools: "Illustrator · Photoshop",
     summary: "Personal characters, places and anime fan art.",
@@ -881,7 +881,7 @@ const allProjects: Project[] = [
   },
   {
     title: "Sports Posts | Social Media Design",
-    category: "Graphic",
+    category: "Social Media",
     year: "2026",
     tools: "Photoshop",
     summary:

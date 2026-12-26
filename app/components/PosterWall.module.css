@@ -53,9 +53,23 @@
   /* 64px = side gaps plus a scrollbar */
   font-size: min(var(--v) * (100vw - 64px) / 96, var(--v) * 1.68svh);
   transform: translateX(calc(var(--shift, 0) * -2.5vw));
+  animation: line 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* The name rises into place, line by line */
+@keyframes line {
+  from {
+    translate: 0 0.3em;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    translate: 0 0;
+    clip-path: inset(-20% -5%);
+  }
 }
 
 .word .thin {
+  animation-delay: 0.12s;
   align-self: flex-end;
   font-weight: 200;
   transform: translateX(calc(var(--shift, 0) * 2.5vw));
@@ -88,12 +102,12 @@
   box-shadow: 0 1px 2px rgb(4 35 26 / 0.5), 0 14px 28px rgb(4 35 26 / 0.35);
 }
 
-.blackHole { left: 3%; top: 40%; --r: -7deg; --d: 0.1s; --w: 14vw; }
-.rule { left: 23%; top: 8%; --r: 4deg; --d: 0.2s; --w: 13vw; }
-.ko { left: 36%; top: 45%; --r: -3deg; --d: 0.3s; --w: 17vw; }
-.clever { left: 56%; top: 6%; --r: 6deg; --d: 0.4s; --w: 13vw; }
-.confident { left: 20%; top: 43%; --r: -5deg; --d: 0.5s; --w: 13vw; }
-.good { left: 84%; top: 9%; --r: 8deg; --d: 0.6s; --w: 14vw; }
+.blackHole { left: 3%; top: 40%; --r: -7deg; --d: 0.3s; --w: 14vw; }
+.rule { left: 23%; top: 8%; --r: 4deg; --d: 0.38s; --w: 13vw; }
+.ko { left: 36%; top: 45%; --r: -3deg; --d: 0.46s; --w: 17vw; }
+.clever { left: 56%; top: 6%; --r: 6deg; --d: 0.54s; --w: 13vw; }
+.confident { left: 20%; top: 43%; --r: -5deg; --d: 0.62s; --w: 13vw; }
+.good { left: 84%; top: 14%; --r: 8deg; --d: 0.7s; --w: 14vw; }
 
 @keyframes paste {
   from {
@@ -185,16 +199,8 @@
   align-items: center;
   padding: 0 20px;
   font-weight: 700;
-  background: var(--btn);
+  background-color: var(--btn);
   color: var(--btn-ink);
-  transition: background-color 0.2s, color 0.2s;
-}
-
-@media (hover: hover) {
-  .button:hover {
-    background: var(--hot);
-    color: var(--hot-ink);
-  }
 }
 
 .button:focus-visible {
@@ -348,8 +354,6 @@
 
 .bio :global(.word--hl) {
   color: #047857;
-  font-family: inherit;
-  font-style: normal;
 }
 
 /* Services */
@@ -388,6 +392,38 @@
 
 .service:last-child {
   border-bottom: 1px solid rgb(4 35 26 / 0.2);
+}
+
+.service a {
+  display: block;
+}
+
+.service a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.service h3 span {
+  padding: 2px 10px 5px;
+  margin-left: -10px;
+  transition: background-color 0.15s;
+}
+
+.service svg {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .service a:hover h3 span {
+    background: #17c37b;
+  }
+
+  .service a:hover svg {
+    transform: translateX(10px);
+  }
 }
 
 .serviceRow {
@@ -521,8 +557,33 @@
   .blackHole { top: 56%; }
 }
 
+/* very small phones: the text gets its own lines above the button */
+@media (max-width: 359px) {
+  .offer {
+    max-width: calc(100vw - 48px);
+    bottom: 88px;
+  }
+
+  .ko { top: 44%; }
+  .blackHole { top: 53%; }
+  .good { top: 55%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .word span {
+    animation: none;
+  }
+
   .sheet {
     animation: none;
+  }
+}
+
+/* big enough for a thumb */
+@media (max-width: 767px) {
+  .dm {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }

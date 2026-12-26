@@ -182,7 +182,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-          <p className={styles.note}>Last updated September 2026</p>
         </section>
 
         <section id="clients" className={styles.section}>

@@ -31,10 +31,10 @@ export default function NotFound() {
               selected projects or start something new.
             </p>
             <div className={styles.actions}>
-              <Link href="/work" className={grid.all}>
+              <Link href="/work" className={`fill ${grid.all}`}>
                 View work
               </Link>
-              <Link href="/services" className={grid.all}>
+              <Link href="/services" className={`fill ${grid.all}`}>
                 Services
               </Link>
             </div>

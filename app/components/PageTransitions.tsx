@@ -48,6 +48,15 @@ export default function PageTransitions() {
 
       const url = new URL(anchor.href, window.location.href);
       if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname) {
+        if (url.hash) return;
+        // Already here: go to the top, and keep a chosen work filter.
+        if (url.search === "") {
+          event.preventDefault();
+          window.scrollTo({ top: 0 });
+          return;
+        }
+      }
 
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
