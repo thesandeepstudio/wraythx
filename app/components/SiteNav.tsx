@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { EMAIL, START_PROJECT } from "@/lib/site";
+import { EMAIL, START_PROJECT, WHATSAPP } from "@/lib/site";
 
 const navLinks = [
   { href: "/about", label: "About" },
@@ -168,6 +168,14 @@ export default function SiteNav() {
             {EMAIL}
           </a>
           <div className="mt-4 flex gap-6 border-t border-zinc-100 pt-4 text-sm font-medium text-zinc-900">
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+            >
+              WhatsApp
+            </a>
             <a
               href="https://www.behance.net/daboistudio"
               target="_blank"

@@ -19,6 +19,11 @@ export const START_PROJECT = mailto(
   "Hi Sandeep,\n\nMy business:\nWhat I need:\nWhen I need it:\n",
 );
 
+// Country code first (977 = Nepal), digits only.
+export const WHATSAPP = `https://wa.me/9779813314870?text=${encodeURIComponent(
+  "Hi Sandeep, I saw your website. I need help with: ",
+)}`;
+
 export const SPARK = {
   sparkColor: "#059669",
   sparkSize: 8,

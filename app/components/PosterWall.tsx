@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
-import { BASE_PATH, EMAIL } from "@/lib/site";
+import { BASE_PATH, EMAIL, WHATSAPP } from "@/lib/site";
 import { revealText } from "./reveal";
 import styles from "./PosterWall.module.css";
 
@@ -242,7 +242,16 @@ export function ContactPoster() {
         <span className="sr-only">, replies within 48h</span>
       </p>
       <p className={`${styles.corner} ${styles.topRight}`}>
-        Prefer DMs?
+        Prefer chat?
+        <br />
+        <a
+          href={WHATSAPP}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.dm}
+        >
+          WhatsApp
+        </a>
         <br />
         <a
           href="https://www.instagram.com/wraythx/"

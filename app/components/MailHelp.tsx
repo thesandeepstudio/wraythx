@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { EMAIL } from "@/lib/site";
+import { EMAIL, WHATSAPP } from "@/lib/site";
 import styles from "./MailHelp.module.css";
 
 /** Email links do nothing on a computer without a mail app. When the page is
@@ -36,6 +36,9 @@ export default function MailHelp() {
           <p>
             {copied ? "Paste it in your email." : "No mail app opened?"}
             <strong>{EMAIL}</strong>
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+              or chat on WhatsApp
+            </a>
           </p>
           <button
             type="button"
