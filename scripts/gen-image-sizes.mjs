@@ -1,6 +1,6 @@
 // Makes small copies of every picture in public/assets, so phones do not
 // download full-size files. Runs before dev and build; finished ones are kept.
-import { mkdirSync, readdirSync, statSync } from "node:fs";
+import { copyFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { cpus } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -33,6 +33,10 @@ const worker = async () => {
       .resize({ width, withoutEnlargement: true })
       .webp({ quality: 78 })
       .toFile(to);
+    // Saved again, an already small picture can get heavier: keep the original.
+    if (from.endsWith(".webp") && statSync(to).size > statSync(from).size) {
+      copyFileSync(from, to);
+    }
   }
 };
 await Promise.all(Array.from({ length: Math.min(4, cpus().length) }, worker));
