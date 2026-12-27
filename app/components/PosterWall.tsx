@@ -151,7 +151,7 @@ const heroPrints = [
 
 export function PosterHero() {
   return (
-    <Poster theme={styles.hero}>
+    <Poster id="hero" theme={styles.hero}>
       <h1 className="sr-only">Wraythx — Sandeep. C, Visual Designer</h1>
       <Word
         wide={[["WRAY", 31.5], ["THX", 27, "thin"]]}

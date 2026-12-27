@@ -19,6 +19,33 @@ export default function SiteNav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const [startShown, setStartShown] = useState(false);
+
+  // The first screen of the homepage and the contact part have their own button
+  // in the bottom right corner, so the phone button hides while they are there.
+  useEffect(() => {
+    const inCorner = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting) inCorner.add(target);
+          else inCorner.delete(target);
+        }
+        setStartShown(inCorner.size === 0);
+      },
+      { rootMargin: "-85% 0px 0px 0px" },
+    );
+    const posters = document.querySelectorAll("#hero, #contact");
+    posters.forEach((poster) => observer.observe(poster));
+    // A page without them: show it at once.
+    const frame = posters.length
+      ? 0
+      : requestAnimationFrame(() => setStartShown(true));
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -104,7 +131,7 @@ export default function SiteNav() {
 
       <a
         href={START_PROJECT}
-        className="fill ml-auto mr-2 flex min-h-[44px] items-center bg-[#04231a] px-4 text-sm font-semibold tracking-[-0.02em] text-white md:m-0 md:min-h-[36px]"
+        className="fill flex min-h-[36px] items-center bg-[#04231a] px-4 text-sm font-semibold tracking-[-0.02em] text-white max-md:hidden"
       >
         Start a project
       </a>
@@ -197,6 +224,15 @@ export default function SiteNav() {
       </div>
       <div aria-hidden="true" className="scroll-line" />
     </header>
+    {/* Phones: the same button, in the bottom right corner */}
+    <a
+      href={START_PROJECT}
+      className={`fill fixed right-6 bottom-[max(24px,env(safe-area-inset-bottom))] z-40 flex min-h-[48px] items-center bg-[#04231a] px-5 text-[15px] font-semibold tracking-[-0.02em] text-white shadow-[0_6px_20px_rgb(4_35_26/0.25)] md:hidden print:hidden ${
+        startShown ? "" : "invisible"
+      }`}
+    >
+      Start a project
+    </a>
     </>
   );
 }
