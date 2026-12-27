@@ -34,7 +34,7 @@ export const services: Service[] = [
     title: "Packaging Design",
     text: "Label and print design that feels premium from shelf to hand.",
     detail: "Label · Print · Packaging",
-    example: "MilanTails | Packaging & Product Images",
+    example: "MilanTails | Packaging Design",
     work: "Packaging",
   },
   {

@@ -101,6 +101,10 @@ section.joined {
   outline: none;
 }
 
+.part {
+  margin-bottom: 32px;
+}
+
 /* Next project */
 .next {
   --x: 0;

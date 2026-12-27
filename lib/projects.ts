@@ -46,6 +46,8 @@ export type Project = {
   gallery?: Picture[];
   /** Shows the gallery as a grid of social posts that open large on tap */
   posts?: boolean;
+  /** Product page pictures, in their own part under the gallery */
+  productImages?: Picture[];
   videos?: Video[];
   /** Keeps the project off the site; remove the line to bring it back */
   hidden?: boolean;
@@ -619,19 +621,49 @@ const allProjects: Project[] = [
     ],
   },
   {
-    title: "MilanTails | Packaging & Product Images",
+    title: "MilanTails | Packaging Design",
     category: "Packaging",
     year: "2026",
     tools: "Photoshop · Illustrator",
     summary: "Bright orange packs that make dog treats easy to spot and easy to understand.",
-    image: "/assets/projects/milantails/14.webp",
+    image: "/assets/projects/milantails/cover-packaging.webp",
     imageWidth: 1080,
     imageHeight: 1080,
     badge: "",
     intro:
-      "MilanTails makes Himalayan yak cheese chews and other treats for dogs. I designed the pouches and buckets, then the product images that explain ingredients, feeding and benefits to buyers. Orange and big, friendly dog photos hold the whole range together.",
+      "MilanTails makes Himalayan yak cheese chews and other treats for dogs. I designed the pouches and buckets. Orange and one big, friendly dog hold the whole range together.",
     posts: true,
     gallery: [
+      page("milantails/01.webp", 1080, 1080, "MilanTails: Mint dog chews pouch"),
+      page("milantails/02.webp", 1080, 1080, "MilanTails: Pumpkin dog chews pouch"),
+      page("milantails/03.webp", 1080, 1080, "MilanTails: Turmeric dog chews pouch"),
+      page("milantails/04.webp", 1080, 1080, "MilanTails: Mint dog chews bucket"),
+      page("milantails/05.webp", 1080, 1080, "MilanTails: Pumpkin dog chews bucket"),
+      page("milantails/06.webp", 1080, 1080, "MilanTails: Turmeric dog chews bucket"),
+      page("milantails/07.webp", 1080, 1080, "MilanTails: Mint five pack"),
+      page("milantails/08.webp", 1080, 1080, "MilanTails: Pumpkin five pack"),
+      page("milantails/09.webp", 1080, 1080, "MilanTails: Cheese five pack"),
+    ],
+  },
+  {
+    title: "MilanTails | Social Media Posts",
+    category: "Social Media",
+    year: "2026",
+    tools: "Photoshop",
+    summary: "Happy dogs and short lines for a dog treat brand.",
+    image: "/assets/projects/milantails/22.webp",
+    imageWidth: 1080,
+    imageHeight: 1080,
+    badge: "",
+    intro:
+      "Posts for MilanTails dog treats, and the product images for its website, which explain ingredients, feeding and benefits to buyers.",
+    posts: true,
+    gallery: [
+      page("milantails/23.webp", 1080, 1080, "MilanTails: Happy bites"),
+      page("milantails/24.webp", 1080, 1080, "MilanTails: Eat well, play more"),
+    ],
+    productImages: [
+      page("milantails/14.webp", 1080, 1080, "MilanTails: Yak cheese topper: For dogs with food sensitivities"),
       page("milantails/10.webp", 1080, 1080, "MilanTails: Yak cheese topper: Crafted for dogs"),
       page("milantails/11.webp", 1080, 1080, "MilanTails: Yak cheese topper: For every size and breed"),
       page("milantails/12.webp", 1080, 1080, "MilanTails: Yak cheese topper: Natural ingredients"),
@@ -643,18 +675,6 @@ const allProjects: Project[] = [
       page("milantails/19.webp", 1080, 1080, "MilanTails: Freeze dried beef liver: Feeding instructions"),
       page("milantails/20.webp", 1080, 1080, "MilanTails: Freeze dried beef liver: Ingredients"),
       page("milantails/21.webp", 1080, 1080, "MilanTails: Freeze dried beef liver: Guaranteed analysis"),
-      page("milantails/22.webp", 1080, 1080, "MilanTails: Freeze dried beef liver: Happy and thriving"),
-      page("milantails/23.webp", 1080, 1080, "MilanTails: Freeze dried beef liver: Happy bites"),
-      page("milantails/01.webp", 1080, 1080, "MilanTails: Mint dog chews pouch"),
-      page("milantails/02.webp", 1080, 1080, "MilanTails: Pumpkin dog chews pouch"),
-      page("milantails/03.webp", 1080, 1080, "MilanTails: Turmeric dog chews pouch"),
-      page("milantails/04.webp", 1080, 1080, "MilanTails: Mint dog chews bucket"),
-      page("milantails/05.webp", 1080, 1080, "MilanTails: Pumpkin dog chews bucket"),
-      page("milantails/06.webp", 1080, 1080, "MilanTails: Turmeric dog chews bucket"),
-      page("milantails/07.webp", 1080, 1080, "MilanTails: Mint five pack"),
-      page("milantails/08.webp", 1080, 1080, "MilanTails: Pumpkin five pack"),
-      page("milantails/09.webp", 1080, 1080, "MilanTails: Cheese five pack"),
-      page("milantails/cover.webp", 1080, 1080, "MilanTails: Assorted five pack"),
     ],
   },
   {

@@ -42,7 +42,7 @@ const choose = (filter: string) => {
 const best = [
   "Jaya Durga Jewellers | Social Media Campaign",
   "PIPE420 | Brand Guidelines",
-  "MilanTails | Packaging & Product Images",
+  "MilanTails | Packaging Design",
   "Jawaaf Consulting Academy | Social Media Design",
   "HotBox | Buddha Design",
   "Drool | Social Media Designs",

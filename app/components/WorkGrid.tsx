@@ -27,7 +27,7 @@ const featured = [
     "Sports Posts | Social Media Design",
   ]),
   pick([
-    "MilanTails | Packaging & Product Images",
+    "MilanTails | Packaging Design",
     "Drool | Social Media Designs",
     "Nori Cafe | Stories & Reels",
   ]),

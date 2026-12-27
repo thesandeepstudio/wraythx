@@ -181,6 +181,13 @@ export default async function ProjectPage({
           </section>
         ) : null}
 
+        {project.productImages ? (
+          <section className={page.section}>
+            <h2 className={styles.part}>Website product images</h2>
+            <PostGrid pictures={project.productImages} />
+          </section>
+        ) : null}
+
         <section className={page.section}>
           <div className={page.line}>
             <NextProject project={next} />
